@@ -1,0 +1,97 @@
+# The grip function tried in a rough world (sim/rough.py; the owner, 2026-12-17: "lägg på någon form av noise ...
+# testa sämre servon och massa olika noise och grejer, och bara få den att bli bättre"). Each [trouble.<name>] is one
+# pass over every thing taken with one hand: the world made wrong in the ways it names, everything else exact.
+# Tags: SIM = a setting of the test, GUESS = how wrong a built hand and arm may be, chosen by eye (nothing measured).
+#
+# What a trouble may name (anything left out is exact):
+#   wrist_mm       the wrist is put up to this far from where it is told, in any direction: an error that wanders
+#   wrist_deg      … and turned up to this much
+#   motors_off     each finger motor stands up to this share of its travel from where it is told (wandering) …
+#   motors_deg     … and each of the three angle motors (the spread, the thumb's swing and lift) up to this many degrees
+#   fixed_off      each finger motor's own fixed error for the whole try, about this share of its travel (a hand put together a little wrong) …
+#   fixed_deg      … and each angle motor's, degrees
+#   dead_band      a finger motor does not move for a change smaller than this share of its travel (it sticks) …
+#   dead_deg       … an angle motor for less than this many degrees
+#   strength       every motor's most force, times this
+#   speed          the finger motors' most speed, times this
+#   late_ticks     what the hand is told arrives this many ticks (10 ms each) late
+#   touch_share    every touch and string-pull reading is off by about this share of itself, anew each tick …
+#   touch_N        … and by about this many newtons
+#   joints_deg     every joint angle is read with a fixed error of about this many degrees
+#   seen_mm        where the thing is seen wanders up to this far (beside the 5 mm of the try itself)
+#   friction       the thing is this many times as easy to hold as the function is told
+#   weight         the thing weighs this many times what the function is told
+
+[rough]
+tries = [0, 12]             # SIM     of a thing's 14 tries, the ones troubled: seen exactly and put back; seen 5 mm high and carried away
+wander_s = 0.5              # GUESS   a wandering error keeps about this long before it is somewhere else (an arm sways, a string stretches)
+smooth_s = 0.1              # GUESS   … and it sways there, it does not jump: it lags its own wandering by this long (2 mm off: about 0.2 m/s2)
+seed = 3                    # SIM
+
+[sets]
+# `--set fragile`: the things that failed a try on 17 December with everything a little wrong, for a quick look between changes
+fragile = ["banana", "bread loaf", "carrot", "cork on its side", "dice", "gherkin", "jar lid", "lip balm", "lipstick box", "macaron", "marker",
+           "matchbox", "phone", "tea light", "tuna can", "matchbox on its edge", "thimble", "stock cube"]     # SIM
+
+# `--set wide`: the things taken from above with the thumb as a post and the fingers squeezing (and the two low ones taken alike)
+wide = ["jar lid", "tuna can", "paper towel roll", "can on its side", "phone", "butter", "bread loaf", "food box", "bun", "sweet potato",
+        "aubergine", "tomato", "marker", "grape"]     # SIM
+
+[trouble.none]              # nothing wrong: must give the check's own results
+
+[trouble.wrist_1mm]
+wrist_mm = 1.0              # GUESS
+[trouble.wrist_2mm]
+wrist_mm = 2.0              # GUESS   the owner's "2 mm snett"
+[trouble.wrist_4mm]
+wrist_mm = 4.0              # GUESS
+[trouble.wrist_turn]
+wrist_deg = 2.0             # GUESS
+
+[trouble.motors_off]
+motors_off = 0.02           # GUESS
+motors_deg = 2.0            # GUESS
+[trouble.motors_fixed]
+fixed_off = 0.02            # GUESS
+fixed_deg = 2.0             # GUESS
+[trouble.motors_stick]
+dead_band = 0.005           # GUESS   0.12 to 0.16 mm of string
+dead_deg = 0.5              # GUESS
+[trouble.motors_weak]
+strength = 0.6              # GUESS
+[trouble.motors_slow]
+speed = 0.5                 # GUESS
+[trouble.late]
+late_ticks = 3              # GUESS   30 ms
+
+[trouble.touch]
+touch_share = 0.2           # GUESS
+touch_N = 0.05              # GUESS
+[trouble.joints]
+joints_deg = 1.0            # GUESS
+[trouble.seen]
+seen_mm = 2.0               # GUESS
+
+[trouble.slippery]
+friction = 0.75             # GUESS   0.45 where the function counts on 0.6
+[trouble.heavier]
+weight = 1.3                # GUESS
+
+[trouble.all]               # everything a little wrong at once: what the function has to bear
+wrist_mm = 2.0              # GUESS
+wrist_deg = 1.0             # GUESS
+motors_off = 0.01           # GUESS
+motors_deg = 1.0            # GUESS
+fixed_off = 0.01            # GUESS
+fixed_deg = 1.0             # GUESS
+dead_band = 0.003           # GUESS
+dead_deg = 0.3              # GUESS
+strength = 0.8              # GUESS
+speed = 0.7                 # GUESS
+late_ticks = 2              # GUESS
+touch_share = 0.1           # GUESS
+touch_N = 0.03              # GUESS
+joints_deg = 0.5            # GUESS
+seen_mm = 1.0               # GUESS
+friction = 0.85             # GUESS
+weight = 1.15               # GUESS

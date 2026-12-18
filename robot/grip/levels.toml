@@ -1,0 +1,24 @@
+# How well the hand takes a thing, in five levels (the owner, 2026-11-21: levels, not "76 of 81 at 14 of 14"; the
+# fourth, "done, untidily", 2026-12-03: "vi lyfte den och vi la ner den på ungefärlig plats ... det var helt snett,
+# allting var sådär, men vi klarade det").
+# robot/grip/levels.py reads this. A thing is tried 14 times: the hand placed exactly and 5 mm off each way, set down in
+# two places. The level goes by the worst of those tries.
+#
+#   fails         at least one try never gets it off the table (not lifted, knocked over, no way of gripping)
+#   lifted        every try gets it off the table, but at least one does not finish: dropped, let go above the table,
+#                 left leaning, or set down further than `near_mm` from its place (the owner, 2026-12-03: a mark for
+#                 "om den lyckas få den att lyfta från marken"; colours from red through yellow to green)
+#   untidily      every try gets it lifted, carried and set down standing within `near_mm` of its place, but at least
+#                 one breaks a rule on the way: it slips or turns in the hand, the thumb or the fingers press with
+#                 their sides or backs, the thumb points backwards, or it ends a little off its place
+#   moves it      every try works, but the thing is pushed or rolls on the table more than the limits below
+#   clean         every try works and the thing stays where it is
+#
+# These go by numbers only. Whether a grip looks like a person's hand is judged by eye, and that is a separate mark.
+
+[limits]
+pushed_mm = 12.0        # OWNER   pushed across the table at most this far while the hand closes, before it is lifted (10 until
+                        #   2026-11-21: the owner accepts about 1 cm while the hand draws a thing in)
+after_mm = 10.0         # GUESS   moves at most this far once it is set down and the hand lets go and backs away
+near_mm = 30.0          # GUESS   "done, untidily": set down at most this far from its place (the owner: "på ungefärlig
+                        #   plats, med någon rimlig gräns"; the number is the chat's, to be set by the owner)

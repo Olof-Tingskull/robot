@@ -1,0 +1,7 @@
+# Results, films and the owner's own recordings: big and private, never in version control.
+data/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+MUJOCO_LOG.TXT

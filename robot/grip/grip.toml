@@ -1,0 +1,328 @@
+# The grip function's own numbers (robot/grip/grip.py, robot/grip/ways.py). Tags: OLD = as the old grip project had it,
+# GUESS = chosen by eye, SIM = measured in the simulation. The numbers of the closing itself (how hard, how fast) are still in the old project's config.
+
+[take]
+shape_s = 0.4               # OLD     the open hand holds its shape this long at its start place before it moves in
+approach_m_s = 0.12         # OLD     the way in, its mean speed (smooth start and stop)
+close_max_s = 3.0           # OLD     closing gives up after this long
+rest_s = 0.3                # GUESS   … but, out of time, it waits until what it tells the hand has not changed for this long …
+rest_step = 0.0001          # GUESS   … "not changed": no motor told more than this further in a tick (0.6 degrees a second) …
+rest_wait_max_s = 0.5       # SIM     … and at most this much longer (the fingers go on drawing a thing across the table meanwhile: a can
+                            #   that slips 5.1 mm in the hand with no wait slips 2 mm after 0.5 s, and is pushed 11 mm across the table; after
+                            #   0.8 s 12.6 mm, after 1.5 s 13 mm)
+aside_touch_N = 0.1         # GUESS   moving in tight (a pinch that comes in less open than a thing may stand off): an end of the thumb or
+                            #   of a finger that feels this much has come down on the thing itself; the hand stops, lifts and
+                            #   steps away from that side ([level] probe_…) before it goes on (a tape roll on its edge, 5 mm
+                            #   towards the thumb: pinched by the top millimetre of its rim, 12 of 14)
+aside_clear_mm = 8.0        # GUESS   … but first it goes straight up until that end feels nothing, this far at most: an end pressed into the
+                            #   thing drags it along as it steps (a tape roll on its edge went with the fingertip that stood on
+                            #   its rim, 12 of 14, once the simulated fingertips no longer bent backwards)
+meet_m_s = 0.03             # GUESS   a thing the fingers will draw against the standing thumb (a heavy round one, a wide box): before they
+                            #   close, the hand slides along its fingers this fast …
+meet_touch_N = 0.3          # OLD     … until the thumb feels the thing this much (the hand's touch threshold) …
+meet_max_m = 0.012          # GUESS   … or it has gone this far. The thumb comes in 7 mm clear of the thing; without this the fingers pushed
+                            #   the thing those 7 mm across the table
+
+[feel]
+# For a hand whose touch readings are noisy (the owner, 2026-12-17: the function has to bear a rough world; sim/rough.py).
+smooth_s = 0.03             # GUESS   every touch and string-pull reading is smoothed over about this long before anything is decided by it
+                            #   (0: as read). A reading 0.05 N off each tick took the open air for the table
+
+[land]
+# Landing on the table by feel (robot/grip/closing.py `_Land`), for a hand that hears 30 ms late and feels with noise.
+# The old project's landing: down at 30 mm a second until an end feels 0.05 N, then 0.5 mm up. Heard 30 ms late that is
+# 0.9 mm further down before it stops and 0.4 mm into the table after it has "gone back up": the thumb's end then
+# rested on the table at 0.75 N, the closing took that for the thing, and a tea light was never touched.
+m_s = 0.02                  # GUESS   down this fast …
+touch_N = 0.1               # GUESS   … until an end feels this much …
+free_N = 0.04               # GUESS   … then up until no end feels more than this (the table is let go of by feel, not by a distance) …
+free_max_mm = 3.0           # GUESS   … this far at the most; and from there the old half millimetre up
+
+[put_down]
+down_m_s = 0.03             # OLD     lowered this slowly until the thing touches the table …
+down_max_m = 0.015          # OLD     … at most this much further
+let_go_max_s = 2.6          # OLD     letting go evenly waits at most this long for both sides to be off
+open_s = 0.8                # OLD     the fingers open and the thumb lifts away for this long
+make_room_m_s = 0.05        # OLD     as it opens the hand goes back to where it stood round the thing when it came in, this fast …
+make_room_max_m = 0.025     # OLD     … and at most this far
+back_s = 0.6                # OLD     then it backs out the way it came in …
+back_up_m = 0.03            # OLD     … and up
+
+[thing]
+friction = 0.6              # GUESS   a thing's friction as the old calculation is told it. It changes nothing today: the simulated hand's skin
+                            #   has 0.8 against every thing, and the press asked of the hand counts on 0.8 (docs/lessons.md)
+
+[hand]
+nudge_max_m = 0.025         # OLD     the most the closing itself may move the hand from where its path put it …
+nudge_max_m_s = 0.05        # OLD     … and how fast
+
+# The way of gripping, chosen from the thing's measurements and the direction the hand comes from: the old project's
+# ways, tried in this order; the first one that a clear way in can be worked out for is used.
+[ways]
+side = ["side"]                                   # OLD     from the side: palm against the thing's side, fingers round it
+above_narrow = ["above", "lying", "pinch", "top"] # GUESS   from above, a narrow thing: pinched with the fingertips first
+above_wide = ["above", "over", "lying", "top"]    # GUESS   from above, a thing that can roll and is at least `wide_mm` wide: pinched if the level pinch
+                                                  #   takes it (Hand 3, 2026-11-23), else the whole hand over it
+wide_mm = 40.0              # GUESS   … by the middle one of its three measurements (the old project took its cucumbers and tomatoes this way, its carrots and eggs pinched)
+
+# A standing thing taken from the side: the rules on its measurements (robot/grip/ways.py). PHYSICS = follows from the
+# hand's geometry (robot/bodymap/reach.py).
+[side]
+narrow_deg = 180.0          # PHYSICS "narrow": the fingertips, closed round the thing, come this far round it from the palm. 180 is its
+                            #   front, straight out from the palm, where the thumb would press. With this hand: up to about 50 mm wide.
+                            #   The fingers then close first and the thumb comes down over them
+thumb_max_N = 6.0           # SIM     a round thing that needs more press than this from each side is "heavy" (over about 325 g): the fingers
+                            #   close first and draw it in against the thumb standing at its stop, a wall that cannot give way.
+                            #   (8.0 with Hands 1 and 2, from the old thumb's motor stalling at 8.7 N. With Hand 3 a 350 g can
+                            #   taken the other way, the thumb pressing, slid 6 mm in the hand at the lift; against the wall 0.4 mm)
+into_palm_min = 0.5         # GUESS   the fingers' outer joints pull by a heavy thing's weight only where their last segments press into
+                            #   the palm with at least this share of their press (the 76 mm bottle: 0.56, held; the 90 mm bottle:
+                            #   0.2, levered out of the palm by a hard pull: it gets the light one)
+snug_mm = 3.0               # OLD     a thing stands this much inside where the fingers, folded at their first joints, would just touch it
+                            #   (the old calculation's 3 mm). With the hand's measurements: a thing up to 48 mm stands square in the
+                            #   hand; a box wider than that between thumb and fingers is a "wide box" (fingers first, the thumb a wall)
+outer_lever_mm = 30.0       # GUESS   where the outer two segments press, from the first of their joints (it sets how hard their tendon
+                            #   must pull for a press: 17 N of pull for each newton at each finger)
+pull_N_per_s = 1000.0       # GUESS   fingers told fully closed that do not yet press as asked are held there harder: their string pulls
+                            #   this much more each second …
+wall_share = 1.4            # SIM     … up to what holds them against the thumb's whole press at their tips, times this (through the
+                            #   hand's levers: 44 N of string for each newton), and never more than the motor's most (hand.toml).
+                            #   Told fully closed the string pulls 40 N whatever the motor: folded to their stop the fingers held
+                            #   3 N against a 520 g box and the thumb pushed it through them; a 1 kg bottle slipped 5 mm in 2 of 14.
+                            #   (1.0 until 2026-12-01: the fingers then pressed that box 6 N, 0.64 of what the levers say, which
+                            #   carries 4.9 N of its 5.1; the thumb's side gives way downwards and carries nothing, and the box slid
+                            #   8 mm down the fingers as it left the table. At 1.4 they press 9.8 N and it does not move)
+                            #   That press was the simulation's soft stop: the string drew the fingers past it. Since the stops are
+                            #   firm (2026-12-02) this pull only holds the fingers at their stop against the thing; what presses
+                            #   a box is `box_fingers_share`
+box_thumb_bend = 0.3        # SIM     a box: the thumb's outer joints close this far round it (0.45 round a round thing: OLD). A box 85 mm
+                            #   deep ends where the thumb's tip is; curled 0.45 the tip hooks round the far corner and presses
+                            #   with its very end. Seen 5 mm off, the box then slid 4.5 mm at the lift and was nudged 4 mm more as
+                            #   the thumb let go: set down 13 mm from its place, 12 of 14. At 0.3 (and at 0.2): 14, also at
+                            #   700 g and as a box 70 by 40; at 350 g 12. Straight (0): it turns 5 to 7 degrees in the hand
+box_fingers_share = 0.35    # SIM     a box that stands square between the thumb and the fingers at their stop: a stop does not squeeze, so
+                            #   the fingers' press is their outer joints', by their own string (all four alike). It pulls for this
+                            #   share of the thumb's press, a quarter at each finger, by the lever above. (Counted by that lever
+                            #   they press about three times as hard as asked: at 0.35 a 520 g box is pressed 9 to 13 N from each
+                            #   side and moves 3 mm in the hand at most, 14 of 14, also at 350 and 700 g and as a box 70 by 40; at
+                            #   0.5 the 700 g one pushes the thumb backwards, at 1.0 the 520 g one does. Not a box wider than
+                            #   stands square in the hand: its fingertips reach round the far corner, and pulled so they curl
+                            #   onto their nails: a cereal box 0 of 14)
+hold_spread = 0.25          # PHYSICS a box that sticks out past the fingers is pressed harder, to hold it from turning about the line
+                            #   between thumb and fingers: a strip pressed evenly holds a turn like its whole press this share of
+                            #   its length from its middle. (A 190 mm box, 400 g: 2.9 times the press; without, it dipped 11 degrees
+                            #   and slid 19 mm at the lift in every try)
+
+# A small light standing thing pinched from above, the thumb's flat last segment upright against its side
+# (robot/grip/ways.py `flat_pinch`, `_upright`; the shape: robot/bodymap/pinch.py).
+[above]
+thumb_swing_deg = -10.0     # PHYSICS the thumb swung as far towards the fingers' side as it goes: there its flat faces the row of
+                            #   fingertips squarely (by the hand's map; at the old 5 degrees it met them 10 degrees askew)
+open_mm = 10.0              # OLD     the hand comes in open this much on each side of the thing (it may stand 5 mm off)
+lift_min_deg = 60.0         # OLD     the thumb leans in from the palm no further than this
+depth_mm = 21.0             # SIM     the fingertips press this far below the thing's top (15: a standing cork slips in 2 of 14 tries;
+                            #   near the table, 31 and more: much worse)
+clear_mm = 0.8              # OLD     … and the thumb, closed and leant in, must then be this clear of the table
+top_margin_mm = 4.0         # GUESS   a low thing: the fingertips press at least this far below its top. Where the usual shape would
+                            #   put them higher, the thumb leans in less from the palm, which brings them lower against it
+lean_in_deg = 10.0          # SIM     the thumb squeezes by leaning in this far at its root (about 19 mm at its tip if nothing were
+                            #   there). A narrow window: at 5 and 7.5 the thinnest things are dropped, at 16 the thumb's flat
+                            #   turns and the thing with it
+lean_press_N = 0.2          # SIM     … which presses a thing about this hard (0.16 to 0.25 measured). So this pinch is for things
+                            #   it can carry on two sides with the skin's friction: up to about 33 g
+
+# The firm pinch: a heavier thing with upright sides (a box lying down), the same pinch planned for the shape the thumb
+# takes when it presses (robot/grip/ways.py `firm_pinch`, `firm_shape`; robot/bodymap/pinch.py `firm`). In [above] too.
+firm_swings_deg = [-10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0]   # GUESS   the thumb's swing is the least of these at which, pressing, …
+firm_inside_mm = 10.0       # GUESS   … its leading edge stands this far inside the row of fingertips, past the index fingertip's middle: two
+                            #   fingers then press against it, one each side. (Further in is steadier, but swinging the thumb slopes the
+                            #   row: at the row's middle the little finger is 2 cm lower than the index)
+settle_max_deg = 25.0       # GUESS   the thumb leans in at most this far before its middle joint is straight
+firm_press_deg = 8.0        # SIM     … and at most this much further, squeezing (its root gives about 2 degrees for each newton)
+flat_gain_per_s = 3.0       # GUESS   squeezing, its string is pulled in or let out this fast (of its whole pull, per radian that its last
+                            #   segment is off the planned tilt, per second) …
+string_max = 0.3            # GUESS   … and at most this much past where the plan put it
+settled_deg = 1.5           # GUESS   … only once its middle joint is within this of straight
+firm_wall_share = 1.0       # SIM     the four fingers are the wall the thumb presses against: their string holds them at their stop as
+                            #   hard as the thumb will press them, times this (through the hand's levers: 35 N of string for each
+                            #   newton). The old "fully closed" is 40 N whatever the press: at 1.1 N the index finger gave 2.7
+                            #   degrees and a box swung round in the hand. Harder than needed is worse too: at 80 N and more a low
+                            #   60 g box is knocked away when the hand arrives 5 mm off (2 of 14 tries)
+firm_max_N = 2.4            # OLD     the thumb presses no harder than this (the old pinch's own most for a thumb)
+firm_min_safety = 2.0       # SIM     … which must carry the thing at least this many times over: up to about 195 g (a 100 g box holds in
+                            #   all 14 tries, a 150 g one of the same shape in 10)
+
+# The level pinch (Hand 3, 2026-11-23): a thing pinched from above with the palm level, the fingers straight down at
+# their stop as a flat wall and the thumb's tip on the other side (robot/grip/ways.py `level_pinch`, `_level`;
+# the shape: robot/bodymap/pinch.py `level`).
+[level]
+swings_deg = [-10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0]   # GUESS   the thumb's swing is chosen among these (with its lean) for the best shape
+long_mm = 40.0              # GUESS   a thing at least this long along the row of fingertips is "long": the thumb's point then stands …
+inside_mm = 5.0             # GUESS   … this far inside the row, a finger each side of it. A shorter thing is pinched between the thumb and
+                            #   one fingertip, the thumb's point opposite that fingertip's middle
+square_swing_deg = 10.0     # SIM     a thing with upright sides: the thumb is swung at least this far, if the hand then still opens
+                            #   `wall_more_mm` each side of the thing. The thumb's root is a spring, and its point gives way
+                            #   along the arc it leans on: swung -10 degrees, where its face is square to a wide thing, that
+                            #   arc is 44 degrees off square (by the hand's own shape: 1.2 mm along the row of fingers for
+                            #   every 1.2 mm in), so every press drags its point along the thing as hard as the skin's
+                            #   friction takes, and off the table a long box slid 5 mm along the fingers (a toothpaste box,
+                            #   10 of 14; at 160 g 2). The arc is square at 33 degrees of swing, where the face is 40 askew.
+                            #   At 10 the two are about alike, 24 and 20 degrees: that box 14 of 14, at 160 g and 100 mm
+                            #   long too, a matchbox at 12, 20 and 30 g, a stock cube at 20 and 40 g. At 15 a 30 g matchbox
+                            #   12, at 20 4 (the askew face turns a low box). Not a round thing lying down: a banana turned
+                            #   10 degrees under a face 30 askew
+over_mm = 1.2               # SIM     "low enough" on a round thing lying down: the thumb's point at most this far above its middle (a
+                            #   gherkin, 1 mm over with straight fingers, is held every try; a grape, 1.4 mm over, 12 of 14, and
+                            #   a marker, 3.8 mm over, never: those are taken as low things, [low], and pass every try)
+disc_share = 0.6            # GUESS   a cylinder lying on its round side at most this share as long as it is wide is a disc on its rim:
+                            #   pinched across its two flat faces (a tape roll taken across its 100 mm width pushed the thumb backwards)
+lift_min_deg = 50.0         # GUESS   the thumb leans in from the palm no further than this
+open_mm = 10.0              # OLD     the hand comes in open this much on each side of the thing (it may stand 5 mm off) …
+open_min_mm = 4.0           # OLD     … and at least this much, or the thing is too wide for this pinch
+deep_mm = 60.0              # GUESS   the fingertips' ends go at most this far below the thing's top (and no lower than just clear of the table)
+under_mm = 2.0              # GUESS   a round thing lying down: the fingertips' ends at least this far below its middle
+top_margin_mm = 4.0         # GUESS   … and for any thing at least this far below its top
+press_deg = 12.0            # SIM     the thumb may lean in this much further than where the plan has it settled (a banana's thumb settled
+                            #   5 degrees later than planned), and on top of that what its press needs (its root gives 1.9 degrees a newton)
+press_min_N = 0.35          # PHYSICS … and no lighter than this: just over the least the hand can feel (0.3 N), so that it knows it holds.
+                            #   (The old pinch pressed every thing at least 0.6 N: a 5 g grape was rolled out of the hand)
+press_max_N = 12.0          # PHYSICS the thumb presses no harder than this (what a kilogram needs with a margin of two; hand.toml [motors])
+safety = 2.0                # GUESS   it squeezes this many times harder than just carries the thing (never under the old 0.6 N)
+min_safety = 1.2            # GUESS   … and a thing is too heavy for this pinch if the most it presses carries it less than this many times
+hold_deg_per_Ns = 20.0      # GUESS   holding, the thumb's root is told this many degrees a second further in for each newton its press is
+                            #   short (the old 10: a motor standing 1 degree off its place is half a newton at the thumb's tip, more
+                            #   than a light thing is pressed with, and the press came back too slowly: sim/rough.py, 2026-12-17)
+wall_share = 1.0            # SIM     the fingers' string holds them at their stop as hard as the thumb will press them, times this
+flat_gain_per_s = 3.0       # GUESS   the thumb's string keeps its last segment at the planned tilt: this fast (of its whole pull, a radian off, a second)
+string_max = 0.3            # GUESS   … and at most this much past where the plan put it
+settled_deg = 1.5           # GUESS   … once its middle joint is within this of straight
+aim_share = 1.0             # PHYSICS a short thing: the hand is put along the row by this share of (half the thing's width times the sine
+                            #   of the thumb's slant), so that the thumb's face touches it at its own middle. (0: a lip balm, a
+                            #   thimble and a dice 12 of 14 each, pressed with the thumb's side when they stand 5 mm towards the
+                            #   index finger; 1: all three 14. The other way, -1: 2 of 14.)
+wall_first = 0              # SIM     1: the wall of fingers goes to the thing first, by feel, and only then the thumb closes (the owner,
+                            #   2026-11-23: the hand should feel its way). Built and off: it takes a dice from 12 to 14 too, but a
+                            #   grape from 12 to 10 and a tea light from 14 to 13. To be worked on
+wall_more_mm = 5.0          # SIM     … at most this much further than it came in open: how far off a thing may stand (the check's 5 mm)
+probe_early_mm = 2.5        # GUESS   the hand comes in less open on each side than a thing may stand off (`wall_more_mm`), and an end
+                            #   touches this much before the table should come: is it the table, or the thing? (A macaron 5 mm
+                            #   towards the thumb: the thumb's end came down on it, the hand stopped 6 mm high, and the macaron
+                            #   slid in under the fingertips: 10 of 14.) …
+probe_up_mm = 1.5           # GUESS   … the hand lifts this much, steps away from that end's side by what it is short of open plus …
+probe_more_mm = 2.0         # GUESS   … this, and comes down again …
+probe_lower_mm = 1.5        # GUESS   … if it now gets this much lower, the first touch was the thing and it stays there; else it steps back
+probe_lowest_mm = 1.5       # SIM     … and whenever the side that touched is not the hand's lowest by this much (by its own shape the open
+                            #   thumb's end hangs 4 to 5 mm lower than the fingertips'): the table would have met the other side
+                            #   first. (A macaron 5 mm towards the fingers: they brushed its side 2.4 mm before the table should
+                            #   come, under `probe_early_mm`; the hand took it for the table, stayed 2.4 mm high, pressed the
+                            #   macaron above its middle and squeezed it out as it carried: 12 of 14)
+let_go_mm_s = 4.0           # OLD     letting go of a thing that can roll: the thumb's tip backs off this slowly for as long as it still feels the thing, and the
+                            #   wall of fingers draws back at the same pace; then the hand opens (the old pinch's "even" way,
+                            #   not used until now: opened at once, a round thing was flicked away)
+
+# A low thing lying down (2026-11-23 evening): the fingertips curled and a few degrees short of their stop, the thumb
+# bent to its pinching shape and still; the fingers squeeze by their string's pull (robot/grip/closing.py `Span`, as
+# the wide grip; the shape by robot/bodymap/pinch.py `level`). Its other numbers are [level]'s and [span]'s.
+[low]
+short_deg = 4.0             # SIM     pressed, the fingers stand this far short of their stop: what is left to squeeze with. (They come to
+                            #   the thing earlier than that: in the air their tips stand further in than when they press)
+curls = [0.06, 0.07, 0.08, 0.09, 0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.2]   # GUESS   the fingers' outer joints curl by
+                            #   the one of these at which, the hand pressing, the thumb's point and the fingertips' stand most nearly
+                            #   level, their ends too, and the thumb's face square
+hooked_share = 1.0          # SIM     pressed, the fingers' middle joints are planned this share of the way to straight: all of it. (Seen:
+                            #   from 24 degrees in the air to 6 to 9 pressed 1.8 N, about 0.7 of the way; planned at 0.7 the two
+                            #   sides stood level on paper and a table knife was not lifted at all in the one try)
+askew_mm_per_deg = 0.1      # GUESS   … a degree of the thumb's face askew counting as this much of a millimetre out of level
+hover_mm = 1.0              # SIM     the tips stay this far over the table (the hand slides with them there)
+top_margin_mm = 3.0         # GUESS   both points at least this far below the top of a thing with upright sides (the lowest they get is 7
+                            #   mm over the table: a 12 mm table knife is touched 5 mm below its top)
+yaw_deg = 5.0               # SIM     the hand is turned this much about the upright, its little finger's end away from the thing: the ring
+                            #   and little fingers stand back and the index and middle fingers, which the thumb stands between,
+                            #   squeeze (0: a marker turned 10 to 15 degrees in the hand)
+press_min_N = 1.8           # SIM     each side presses at least this hard (0.6: a marker turned more and a table knife was lifted in 10 of
+                            #   14 tries; 3 and 5: the hooked tips fold and nothing is lifted)
+slide_more = 1.0            # SIM     landed, the hand slides towards its fingers' side until the thumb feels the thing, at most this many
+                            #   times how far open it came in on that side (1.3: a marker, too light to be felt, was knocked 8 mm
+                            #   ahead and rolled on)
+fingers_mm_s = 30.0         # GUESS   the fingertips come to the thing this fast (as the thumb's tip does in the other pinches)
+close_max_s = 5.0           # SIM     this closing has more steps (the slide, the fingers coming, the squeeze): it gives up after this long
+                            #   ([take] close_max_s, 3 s, ended it at 0.85 of the press asked)
+behind_mm = 1.0             # GUESS   the squeeze waits while the hand is more than this behind the thumb's give
+string_N_per_mm = 8.0       # GUESS   the fingers' outer joints' string pulls this much harder for each millimetre of it the joints say has
+                            #   been drawn out past the plan (the string itself, told a place, gives 4 N a millimetre) …
+string_N_per_mm_s = 40.0    # GUESS   … and this much more each second it stays out
+thumb_string_times = 3.0    # GUESS   the thumb's string the same: told further by this many times what the joints say has been drawn out …
+thumb_string_times_s = 15.0 # GUESS   … and by this many times more each second it stays out …
+bend_more_max = 0.3         # GUESS   … at most this much of its whole closing
+
+# One of the lowest things lying down (2026-11-24, the owner: pinch with the fingertips themselves): the level pinch
+# with the whole hand tilted, its wrist's side lower, so that the thumb's round end comes down to the table beside the
+# fingers' (robot/grip/ways.py `ends_shape`, `end_touch`; the ends' radii are in robot/hardware/hand/flat/hand.toml).
+# Its other numbers are [level]'s.
+[ends]
+top_max_mm = 9.0            # GUESS   a thing no higher than this (the round ends are 9 and 10 mm thick: higher, its sides reach their
+                            #   widest points and the other two pinches take it)
+rest_mm = 0.5               # SIM     the lower of the two sides' ends rests this far over the table (landed by feel, the hand goes back up
+                            #   this much and keeps it there by its own joint angles)
+swings_deg = [-10.0, 0.0, 10.0, 20.0, 30.0]   # GUESS   the thumb's swing, …
+tilts_deg = [0.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0]   # GUESS   … the hand's tilt (its wrist's side lower) …
+bends = [0.0, 0.04, 0.08, 0.12]   # GUESS   … and the thumb's bend are the ones of these at which the two sides' ends are most nearly level,
+                            #   a finger stands opposite the thumb's touch and the presses point least downwards
+settles = 0                 # SIM     0: a bent thumb is planned as it is in the air; 1: as it is when a press has straightened its middle
+                            #   joint. (These things are pressed too lightly for that: planned straightened, the thumb met a
+                            #   chocolate button 4 mm too high and tipped it over)
+level_mm = 1.5              # GUESS   the two sides' ends level with each other within this
+lift_min_deg = 40.0         # GUESS   the thumb leans in from the palm no further than this ([level]'s is 50: tilted, it leans further)
+slope_max_deg = 30.0        # PHYSICS not if a side's press would point more than this below level: the skin holds to 39 degrees
+                            #   (its friction 0.8); this leaves a quarter of that over. (A stick of gum, 3 mm high, is met 30 to 31
+                            #   degrees below level at the best: tried at 32, the thumb slid over it in every try)
+beyond_mm = 6.0             # SIM     the fingers' ends come down this far beyond the thing's far side as it is seen: further than it may
+                            #   stand off (the check's 5 mm), so that they never come down on it. The thumb sweeps it to them
+thumb_clear_mm = 6.0        # SIM     … and the thumb's end comes down at least this far from its near side
+press_deg = 2.0             # SIM     the thumb may lean in this much further than where the plan has it at the thing ([level]'s is 12:
+                            #   here its end rises 1.6 mm a degree past that point and climbs the thing. With a firmer skin than
+                            #   the simulation's, a chocolate button lifted a little: 0 degrees, 0 of 7 (it stops short); 1.5,
+                            #   3; 2 and 3, 4; 4, 1. With the simulation's own skin, 0 of 7 whatever this is)
+
+# The wide grip from above (Hand 3, 2026-11-23): a thing wider than the level pinch takes, the thumb straight down on
+# one side as a post, the fingers opened wide and short of their stop on the other; the fingers squeeze by their
+# string's pull (robot/grip/closing.py `Span`; where the hand goes is still the old calculation's wide pinch).
+[span]
+wide_max_mm = 115.0         # GUESS   a thing up to this wide (the calculation itself says whether the hand opens that far) …
+top_max_mm = 115.0          # GUESS   … and this high (the old limit was 30: fingers held at 1.2 N could not carry a higher thing) …
+weight_max_g = 600.0        # GUESS   … and this heavy
+first_joints_min = 0.15     # GUESS   the fingers' first joints open no further than this of their closing (0.6 is their stop; the old 0.35)
+curls = [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]   # GUESS   the fingers' outer joints' curl is the one of these that stands the fingertips'
+                            #   insides squarest to the line between thumb and fingers
+post_lift_deg = 84.0        # SIM     the thumb comes in leaning this little inwards (90 is straight out of the palm): pressed, its joints
+                            #   give, and from 90 it then pointed 6 mm backwards, which a thumb never does
+depth_share = 0.6           # SIM     the tips go this share of an upright-sided thing's height below its top (15 mm below it, as the old
+                            #   pinch: a tuna can 10 of 14 tries and a 60 mm box none; so: 12 and 14), but never further than the
+                            #   fingers' last segment is long (hand.toml): deeper, the middle segment comes down on the top edge and
+                            #   holds the thing by its corner, the fingertip hanging loose (a food box 60 high and a loaf 80 high,
+                            #   with the skin that sinks 2 mm: 2 and 0 of 14; so: 14 and 14) …
+under_mm = 10.0             # SIM     … and a round thing's tips this far under its middle (if the table leaves room): level with it they
+                            #   pressed a sweet potato 3 to 7 mm above its middle and downwards, and it was squeezed out
+open_mm = [10.0, 6.0]       # GUESS   the hand comes in this open on each side if it opens that far, else the next
+first_joints_deg_per_closing = 150.0   # OLD     the fingers' first joints turn this far for a whole closing (their stop, 90 degrees, is at 0.6)
+slide_m_s = 0.03            # GUESS   landed, the hand slides towards its fingers' side this fast until the thumb feels the thing …
+slide_more = 1.6            # GUESS   … at most this many times how far open it came in on that side
+safety = 2.0                # GUESS   each side presses this many times what just carries the thing …
+press_min_N = 0.6           # OLD     … never under the old pinch's least …
+press_max_N = 12.0          # PHYSICS … nor over what the thumb's root holds (hand.toml [motors])
+pull_gain_N_per_Ns = 150.0  # GUESS   the first joints' string pulls this much harder each second for each newton the thumb's press is short …
+pull_max_N_per_s = 150.0    # SIM     … but never more than this much harder a second: its motor winds 60 mm of string a second, which is 240 N
+                            #   a second. (Asked for 500 with the hand hearing 30 ms late, the squeeze swung between nothing and
+                            #   twice what was asked, twice a second, and a loaf hopped in the hand: sim/rough.py, 2026-12-17.
+                            #   At 200 the loaf still slid 6 mm; at 120, and with a gain of 50 instead, a bun was not squeezed
+                            #   in time with nothing wrong at all. At 150 the loaf slides 5 mm in one late try of two.)
+curl_gain_N_per_rad_s = 2000.0   # GUESS   the outer joints' string pulls this much harder each second for each radian they have opened from the planned curl
+let_go_s = 0.5              # GUESS   letting go: the strings' extra pull is let off over this long, the hand still, and the thumb's
+                            #   root told back by the same at the same moment (at 600 N a second, the thumb left pressing: a
+                            #   can on its side was shoved away at 9 cm a second)
+back_off_s = 0.6            # GUESS   … then the thumb leans back for at most this long, until it feels nothing …
+back_off_deg = 3.0          # GUESS   … at most this far (0.3 N, the least it can feel, is 0.6 degrees at its root)
+post_gain_per_s = 5.0       # GUESS   the thumb's root is told further in this fast (of how far its joint says it was pushed back, a second) …
+post_max_deg = 25.0         # PHYSICS … at most this far (12 N at its tip against its motor's give of 1.9 degrees a newton)
+post_share = 1.0            # PHYSICS … and at once by what the fingers are told to press, times this (the thumb is as long as the fingers,
+                            #   and its root gives 1.9 degrees for each newton at its tip)

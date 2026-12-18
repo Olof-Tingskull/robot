@@ -1,0 +1,53 @@
+# Where each part stands, in plain words: the one main open problem, what comes next, and the questions waiting for the
+# owner. The website shows this file (web/status.py); keep it short and say what a person would see, never what the
+# code is called.
+
+[grip]
+problem = "Hand 3. The fingertip skin sinks 1 to 2 mm, and since 2 December the joints stop firmly at their stops (the simulation had made every stop a spring). All 44 things taken with one hand straight off the table pass every try. Six more things wait for the grip from below at the table's edge, which is not built."
+next = "The neural network that copies the grip (the Grip page has a switch: the function, the network). The first network is not given the function's notebook. After two turns of teaching it passes a half of the tries: 14 of the 44 things every try, 324 of 616 tries; on the 17 things in between, never shown, 4 every try and 109 of 238. From the side it nearly always works, the small pinch from above nearly never. A bigger network does not help: nearly all of its miss is at the few ticks where the function starts a new step. The second network is asked and answers exactly what the function does, notebook and all (the owner, 3 December). Handed the function's own notebook it copies two to three times closer and makes every change of step on the tick; writing its own notebook it passes next to nothing (2 of 616 tries, the thing off the table in 76). A night of teaching it by leading the hand, the function saying at every moment what it would do with the network's notebook, made it worse after every one of eight turns (the network from before the night is kept). Why: most of the notebook, 118 of its 144 numbers, is worked out at a few moments and then only carried along; the network changes those a little at every tick until they are far off, and the function cannot put them right, because it believes whatever its notebook says. Keeping those numbers exactly as they were written, tried with no training, lets it pass 22 tries instead of 2, none of them among the tries kept out: a patch. A large part of that notebook is not memory: the plan, worked out at the first moment and never changed, and each closing's fixed settings. You do not want the function rewritten; instead small networks are to take its place piece by piece, each first matched exactly to its piece. How it is built draws the function as a machine and shows what its notebook holds: of 274 numbers only 66 are memory. Three networks are to take its place one by one: one that moves the hand, one that decides when a step ends, one that makes the plan. The first, the mover, is built (5 December): the function still decides the steps and writes its notebook, and a network moves the hand from that. Taught only by watching, it passes 462 of 616 tries, 22 of the 44 things every try (the Grip page's switch shows it); on the 17 things in between, never shown, 108 of 238, no better than the first network. The small pinch from above and the heavy grip fail. Teaching it by doing was tried in a short look on 17 December (5 of each thing's 14 tries, two rounds) and made it much worse: 158 of 220 tries before, 51 after one round, 32 after two; the network from before is back in place. After the practice it followed the function's corrections well but had lost the ordinary moves. The same evening the owner put the function first (\"då måste vi göra funktionen bättre. Det måste ju vara mål 1\"): it has to bear a wrist, motors and senses that are a little wrong before any network copies it; that work is on the page In a rough world. The networks wait meanwhile, and will have to be taught again from the function as it has become. After that, the owner's order: the network alone, with a score for every thing it does well (touched, lifted, carried, put down near). Also waiting: teaching the first network again, now that its yes-or-no answers are counted rightly. Found on the way: the function itself cannot lift two of the 17 in-between things, lying things about 50 mm wide. Later: the grip from below at the table's edge."
+not_shown = [
+    "A thing that passes every try has one film, of one of its 14 tries. A thing that fails any try has a film of each: click a try's mark.",
+    "Whether a grip looks like a person's hand is judged by eye, and that eye is yours.",
+    "Six things are for another grip (drawn to the table's edge and taken from below) and are not counted. Three of them have no way of gripping at all today and no film: each is drawn beside the open hand instead.",
+    "A round thing that still rolls off after the hand lets go counts as put down all the same; the mark says \"moved on the table\".",
+]
+sim_misses = [
+    "Things are hard, simple shapes, and all equally easy to hold (dry rubber skin).",
+    "A cylinder lying on its side has a little rolling resistance: a hundredth of its weight, a guess, not measured on a real can.",
+    "The fingertip skin is a spring between rigid shapes: it sinks 1 to 2 mm, as your own fingertip does, but it does not fold round an edge or make a bigger patch the harder it presses, as real skin does. So a thin edge is held less well here than in a real hand.",
+    "The motors' strength is a number, not a measured servo.",
+    "A joint at its stop stands still, as plastic against plastic would. How much a built hand's stops give is not measured.",
+    "The table has no edge and there is one thing on it at a time: nothing can be drawn to an edge and taken from below, and nothing is in the way.",
+    "There is no arm and no camera: the hand is put where it should be and knows where the thing is, give or take the 5 mm tried.",
+]
+
+[rough]
+short = "With everything a little wrong at once the function passed 69 of 88 tries; after one evening's work it passes 82."
+says = "The function was only ever tried in an exact world: the wrist where it was told, perfect motors, perfect touch. Here the world is made a little wrong, one kind of trouble at a time and then all at once, and the function has to bear it. It mostly did not at first, and nearly all of it had one cause: the hand works half a millimetre above the table and trusted a single faint touch."
+changed = [
+    "Landing on the table: the hand now comes down slower, wants a firmer touch (0.1 N, it was 0.05), and then goes up until it truly feels nothing before it starts to close. Hearing 30 ms late it used to end up resting on the table with its thumb, took the table for the thing, and never touched the thing at all.",
+    "No single touch reading is believed alone: every reading is smoothed over about 30 ms. A noise of 0.05 N used to be taken for the table while the hand was still in the air.",
+    "Holding a small pinched thing, the thumb's press is put right twice as fast when it is off.",
+    "In the wide grip from above (thumb as a post, fingers squeezing) the squeeze may not grow faster than the motor can wind. Hearing late, it used to swing between nothing and twice the press asked for, twice a second.",
+]
+still = [
+    "A small light thing pinched between the thumb's tip and one fingertip (dice, lipstick box, tea light, thimble, stock cube, lip balm) turns or slips when the thumb's motors stand a degree or two off their place.",
+    "A macaron, a gherkin and a cherry tomato are sometimes not lifted when the wrist sways or everything is a little wrong.",
+    "A jar lid is not lifted when the hand is put together a little wrong (each motor with its own fixed error).",
+    "A bread loaf still slides 5 mm in the hand in one of two tries when the hand hears late.",
+]
+not_shown = [
+    "How wrong a built hand and arm really are is not measured: every size of error here is a guess.",
+    "The errors sway slowly (somewhere else after half a second). My first version jumped a little every tick, which no arm does, and that alone shook light things loose: the numbers I gave earlier on 17 December (120 of 132 with the hand 1 mm off, 97 with 3 mm) came from that and were too dark.",
+    "Two of each thing's 14 tries are troubled, with one draw of the errors each. Another draw gives a few tries more or less.",
+    "The function still does not look at where the hand really is. If the arm can say that, most of a swaying wrist could be taken out before grip ever sees it.",
+    "The networks were taught from the function as it was. They still run, but are not measured again.",
+]
+
+[stability]
+state = "Not brought over yet. It lives in the old kitchen-robot project, untouched."
+next = "After grip."
+
+[[question]]
+ask = "The small pinch still loses light things when the thumb's motors stand a degree or two off. Shall I go on with that, or is it a demand on the motors?"
+why = "With everything a little wrong at once the function now passes 82 of 88 tries (69 before tonight). What is left is nearly all one thing: a small light thing (a dice, a lipstick box, a tea light) pinched between the thumb's tip and one fingertip turns or slips when the thumb's motors stand off their place. One degree at the thumb's root is 1.7 mm at its tip, and half a newton: more than such a thing is pressed with. I can go on (press light things harder, or hold them with two fingertips instead of one), or we write down that the thumb's motors must keep within about half a degree. I would go on for one more evening first. The network question from this afternoon waits until the function is done."

@@ -1,0 +1,7 @@
+# Where the old projects are, while the move into this repository goes on. Everything that still leans on them reads
+# this file and says so; when a piece has moved, its line here goes.
+
+[handsim]
+folder = "/Users/oloftingskull/Eget/hand-sim"                      # the old grip project
+python = "/Users/oloftingskull/Eget/hand-sim/.venv/bin/python"     # its Python, which has the physics engine (MuJoCo 3.3.2)
+variant = "human_tips_hard"                                        # the one hand from here on: flat fingers, soft fingertips

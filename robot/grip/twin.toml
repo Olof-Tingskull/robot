@@ -1,0 +1,44 @@
+# The network that is asked exactly what grip is asked and answers exactly what grip answers, the notebook too
+# (robot/grip/twin.py; the owner, 2026-12-03: "funktionens output ska exakt vara nätverkets output, även memory-grejer
+# och inputsen med"). Taught by sim/twin.py on grip's own tries, replayed.
+#
+# Tags: GUESS = chosen by eye, not tried against another value; SIM = a choice of the training or the simulation.
+
+[net]
+hidden = [512, 512, 512]    # GUESS   the same size as the network it is compared with (robot/grip/network.toml)
+seed = 1                    # SIM     the one source of randomness
+folder = "data/grip/network/twin"    # SIM   the notebook's layout, the weights and what was measured (data/ is not in version control)
+
+[train]
+epochs = 30                 # GUESS   times through all the examples
+batch = 2048                # GUESS   examples a step
+rate = 0.001                # GUESS   the step's size at the start …
+rate_end = 0.00003          # GUESS   … and at the end (it falls on a cosine)
+note_weight = 1.0           # GUESS   how much a miss on the notebook counts beside a miss on what the motors are told
+first_weight = 1.0          # GUESS   how much more the first tick of a take counts (the tick the whole plan is made in)
+
+[note]
+least = 0.001               # SIM     an entry that hardly varies is not divided by less than this when brought to size
+tick_s = 0.01               # SIM     the tick: an entry that is always a whole number of these is a clock, kept as a count
+clock_digits = 9            # SIM     a clock's count is also written out in twos, this many digits (up to 511 ticks: the longest seen is 351)
+most_spreads = 4.0          # GUESS   a number in the notebook is kept within this many of its spreads from its usual value (a spread is at least a quarter of the room the function was seen to use: so, the whole room to each side)
+
+[decide]                    # how the first network is taught the notebook's choices (words, yes-or-no, clocks: robot/grip/decide.py)
+events_share = 0.5          # GUESS   this share of every batch is moments where a choice changes (and the late moments): they are one tick in hundreds
+change_weight = 10.0        # GUESS   how much a miss on a choice counts at a tick where it changes, beside a tick where it does not
+early = 0                   # GUESS   a change made up to this many ticks before grip makes it is not called wrong (ticks). 2 was tried on 2026-12-03: each choice then came early by itself, the step's clock started again two ticks before the step changed, and the hand stood in its first step for 170 ticks
+follow = true               # SIM     a word or a value only goes where the function was seen to go from where it is
+
+[late]
+ticks = 3                   # GUESS   grip is asked what it does 1, 2, … this many ticks after a change its notebook missed (sim/twin.py)
+weight = 1.0                # GUESS   how much such a moment counts beside one of grip's own
+
+[teach]                     # teaching by doing (sim/twinteach.py): the network leads the hand, and the function is asked at every tick what it would do with the network's own notebook
+function_share = [0.5, 0.3, 0.15, 0.0]    # GUESS   the share of the time the function's answer is the one carried out: in the first turn, the second, … (the last counts for every later turn)
+stretch_ticks = 40          # GUESS   who leads changes about this often (ticks, on average)
+times_least = 15            # GUESS   the fitting goes through all the examples at least this many times, however many they have become
+no_answer_most_ticks = 50   # GUESS   a try where the function has had no answer for this many ticks in a row is ended: nothing more can be taught from it
+try_wait_s = 300            # SIM     a try that has not come back after this long is counted as broken (one that breaks the physics engine kills its process)
+turns_kept = 3              # GUESS   the fitting uses the moments of this many of the last turns (and all of the function's own tries): more does not fit in this computer's memory
+stop_under = 0.5            # GUESS   a turn after which the network lifts fewer than this share of the best turn's tries is a bad one: the next turn is led by the best turn's networks again
+bad_turns_most = 3          # GUESS   this many bad turns in a row end the teaching

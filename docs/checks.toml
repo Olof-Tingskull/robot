@@ -1,0 +1,178 @@
+# Every check of all the designed things, oldest first: when, how many things are lifted and set down in every one of
+# their 14 tries, how many tries pass in all, and the hand's motors as they were. `python3 sim/check.py` (with no thing
+# named) adds an entry by itself. The website's Timeline shows them.
+# The entries before 23 November 2026 were written afterwards from the reports of the time (docs/history.md and the
+# chat's own record); where a number was not kept it is left out.
+
+[[check]]
+when = "2026-11-21T20:13+01:00"
+things = 50
+every_time = 9
+note = "before the first kind: the new grip from measurements alone, with the old project's standard numbers"
+hand = "fingers' first joints 80 N, thumb's root 0.3 Nm"
+
+[[check]]
+when = "2026-11-21T20:50+01:00"
+things = 50
+every_time = 12
+note = "tall standing things taken from the side"
+hand = "fingers' first joints 80 N, thumb's root 0.3 Nm"
+
+[[check]]
+when = "2026-11-21T22:20+01:00"
+things = 50
+every_time = 15
+note = "standing boxes taken from the side"
+hand = "fingers' first joints 80 N, thumb's root 0.3 Nm"
+
+[[check]]
+when = "2026-11-22T00:05+01:00"
+things = 50
+every_time = 16
+note = "small standing things pinched from above"
+hand = "fingers' first joints 80 N, thumb's root 0.3 Nm"
+
+[[check]]
+when = "2026-11-22T02:45+01:00"
+things = 50
+every_time = 17
+note = "the low small things"
+hand = "fingers' first joints 80 N, thumb's root 0.3 Nm"
+
+[[check]]
+when = "2026-11-22T17:19+01:00"
+things = 50
+every_time = 18
+tries = 380
+of = 700
+note = "boxes lying down: the toothpaste box"
+hand = "fingers' first joints 80 N, thumb's root 0.3 Nm"
+
+[[check]]
+when = "2026-11-22T22:40+01:00"
+things = 50
+every_time = 18
+tries = 388
+of = 700
+note = "the hand made stronger"
+hand = "fingers' first joints 160 N, thumb's root 0.6 Nm"
+
+[[check]]
+when = "2026-11-23T03:54+01:00"
+things = 50
+every_time = 7
+tries = 146
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-11-23T04:08+01:00"
+things = 50
+every_time = 16
+tries = 344
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-11-23T04:59+01:00"
+things = 50
+every_time = 21
+tries = 386
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-11-23T06:49+01:00"
+things = 50
+every_time = 33
+tries = 548
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-11-23T07:50+01:00"
+things = 50
+every_time = 33
+tries = 548
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-11-23T09:09+01:00"
+things = 50
+every_time = 36
+tries = 554
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-11-23T14:27+01:00"
+things = 50
+every_time = 36
+tries = 554
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-11-24T00:32+01:00"
+things = 50
+every_time = 38
+tries = 570
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-12-01T02:32+01:00"
+things = 50
+every_time = 37
+tries = 564
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-12-02T13:33+01:00"
+things = 50
+every_time = 39
+tries = 612
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-12-02T14:28+01:00"
+things = 50
+every_time = 44
+tries = 626
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-12-02T16:44+01:00"
+things = 50
+every_time = 45
+tries = 630
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-12-17T22:16+01:00"
+things = 50
+every_time = 45
+tries = 630
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-12-17T22:58+01:00"
+things = 50
+every_time = 43
+tries = 626
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"
+
+[[check]]
+when = "2026-12-17T23:47+01:00"
+things = 50
+every_time = 45
+tries = 630
+of = 700
+hand = "thumb 98 mm, fingers' first joints 600 N, thumb's root 1.5 Nm"

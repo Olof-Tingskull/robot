@@ -1,0 +1,36 @@
+# Growing the network instead of guessing its size (sim/grow.py, sim/growfit.py; the owner's idea, 2026-12-03):
+# begin small, train until it gets no better, make it wider or deeper in a way that changes none of its answers,
+# train again, and go on. What is measured at each size: how far it is from the function on the tries it is taught
+# and on the tries kept out, and for some sizes how many tries it passes in the function's place.
+#
+# Taught here on the function's own tries only (data/grip/examples/*.npz, not the turns): the question is whether a
+# network can do exactly as the function does on them, and how big it must be for that.
+#
+# Tags: GUESS = chosen by eye, not tried against another value; SIM = a choice of the training or the simulation.
+
+[grow]
+# The layers between what it is asked and what it answers, size after size. From one to the next a layer may get
+# wider (the new nodes' outgoing weights are zero: they count for nothing until the training gives them something to
+# do) and one layer may be added last (it passes on what it is given, unchanged). The fourth is the size the network
+# has had so far.
+stages = [[128, 128], [256, 256], [512, 512], [512, 512, 512], [1024, 1024, 1024], [1024, 1024, 1024, 1024],
+          [1024, 1024, 1024, 1024, 1024], [1024, 1024, 1024, 1024, 1024, 1024]]     # GUESS
+tried = [4, 6, 8]           # SIM     the sizes (counted from 1) that are also put in the function's place: the 14 tries of each thing
+seed = 1                    # SIM     the one source of randomness: where the weights start, the new nodes' incoming weights, the order of the examples
+batch = 2048                # GUESS   examples a step
+rate = 0.001                # GUESS   the step's size at the first size …
+rate_grown = 0.0003         # GUESS   … and when it has just grown (a full step would throw away what it had learnt)
+better = 0.01               # GUESS   "no better": the miss on the taught tries has not fallen by this share …
+patience = 4                # GUESS   … for this many times through the examples; then the step is made smaller …
+fall = 0.3                  # GUESS   … by this factor …
+rate_end = 0.00003          # GUESS   … and under this step the size is done: it has flattened out
+most = 120                  # SIM     at most this many times through the examples at one size (a bound on the night, not a finding)
+
+[small]
+# A rehearsal of a minute (python sim/grow.py --small): the same road with tiny sizes on one thing, to see that it
+# runs. Its numbers say nothing about the network.
+stages = [[16, 16], [32, 32], [32, 32, 32]]      # SIM
+tried = [3]                 # SIM
+things = 1                  # SIM     the first thing only
+tries = [0, 5]              # SIM     two of its tries in the function's place (one taught, one kept out)
+most = 3                    # SIM

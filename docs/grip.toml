@@ -1,0 +1,270 @@
+# How grip works: the design agreed with the owner on 2026-11-21, in plain words. The website shows this file on its
+# "How grip works" page. Change it here when the design changes, and say in `built` what exists and what does not.
+
+built = "A first version is built (21 November) and tried on the 50 designed things. It works from a thing's measurements alone. Two kinds are fixed by rules on measurements: tall standing things and standing boxes, both taken from the side; the pinch from above is being made again for Hand 3, whose thumb is as long as the fingers (see the rules below). Inside it still uses the old project's calculation of where the hand goes and, for everything else, its way of closing by feel, with their standard numbers and nothing found for one thing."
+
+idea = "Grip is one function. Many times a second it is asked: here is the thing, here is what the hand feels, here is the order. What should the fingers and the hand do now? It answers, and it says when the order is done. Nothing is hidden inside it: the same question always gets the same answer. Later a neural network is trained to give the same answers, and the two can be swapped."
+
+# What is decided before a run starts. Grip does not choose any of it; it is the set-up, like the table.
+[[given]]
+what = "The thing"
+means = "Its shape (cylinder, cuboid or sphere), how it rests (standing or lying) and its three measurements in millimetres. Never its name."
+
+[[given]]
+what = "Where the hand starts"
+means = "A place near the thing, coming from above or from the side. Something else puts the hand there: today we choose it for each run, later the part that moves the arm does. Grip should cope with a start that is a little off; today the start is exactly where grip would want it, and what is tried instead is the thing being seen 5 mm from where it is."
+
+[[given]]
+what = "The hand"
+means = "One hand from here on: the flat-fingered one with soft fingertips. It is Hand 3 since 23 November, on your word: the thumb as long as the fingers (98 mm; it was 127, which tipped the whole hand in every pinch), and motors strong enough to carry a kilogram: 1.35 newton metres for the four fingers' first joints together and 1.5 at the thumb's root, each about one ordinary model servo. The fingers can also be told how hard to stand against their stop."
+
+[[given]]
+what = "Where the thing should go"
+means = "The same spot, or another spot a little away and turned."
+
+# The three orders. Something outside gives the order; grip says when it is done.
+[[order]]
+name = "Take"
+starts = "The hand is at its start place, open."
+does = "Moves the hand the last bit in and closes the fingers, by what they feel. For some things the hand first slides until its thumb touches the thing (see the rules). Moving in and closing belong together, so they are one order."
+done = "Both sides hold the thing firmly."
+hand = "Grip moves the hand in small steps."
+
+[[order]]
+name = "Hold"
+starts = "The thing is held."
+does = "Keeps the fingers holding while something else lifts and carries, and squeezes harder if the thing starts to slip."
+done = "Never by itself: the outside gives the next order when the thing is over its place."
+hand = "Grip does not move the hand. Whatever it says about the hand is ignored."
+
+[[order]]
+name = "Put down"
+starts = "The thing is over the place it should go."
+does = "Lowers until the hand feels the table take the weight, opens both sides evenly so the thing is not flicked away, and backs the hand out."
+done = "The hand is clear of the thing."
+hand = "Grip moves the hand in small steps again."
+
+# What goes in, every time it is asked.
+[[input]]
+what = "The order"
+means = "Take, hold or put down."
+
+[[input]]
+what = "The thing's numbers"
+means = "Shape, how it rests, three measurements. The same through the whole run."
+
+[[input]]
+what = "How heavy the thing is thought to be"
+means = "Today its true weight from the set-up. A real hand would start from a guess and feel the rest when it lifts."
+
+[[input]]
+what = "Where the thing is, seen from the hand"
+means = "Today read straight from the simulation; later from a camera, and then a little wrong."
+
+[[input]]
+what = "What each finger and the thumb feel"
+means = "How hard each part of each finger presses on something."
+
+[[input]]
+what = "How far each finger and the thumb are bent"
+means = "From the hand's own motors."
+
+[[input]]
+what = "How the hand itself moves"
+means = "Its tilt and how fast it speeds up, so a held thing can be gripped harder when the hand is swung."
+
+[[input]]
+what = "A few values worked out from the past"
+means = "Nothing is kept inside the function: asked the same thing it answers the same, and on 3 December it was asked every one of its 545 000 recorded moments again and gave every recorded answer to the last digit. But one of the things it is asked is a notebook it wrote itself the tick before, handed out with its answer and given back the next time. That notebook is its memory, kept in the open. With the notebook counted among what it is asked, every tick stands by itself and the ticks could be asked in any order; without it they could not. What the notebook holds: which step of the order it is in and for how long; the plan it made the moment it was told to take (which way of gripping, where the hand is to end up); the path the wrist is on and how far along; what its closing has felt so far (40 to 70 numbers: the thumb has touched, the fingers have landed, calm for this long, tried again this many times); and where the thing lay in the hand when the hand arrived. Four steps run on a clock: taking its shape (0.4 s), the way in (a smooth path of a set time, about a second), opening to make room (0.8 s) and backing out (0.6 s). Bringing the thumb to the thing, closing, lowering and letting go end by what is felt, with a time limit behind them. The owner, 3 December: the function is to have no memory and nothing laid out along a clock. It is not so yet."
+
+# What comes out, every time.
+[[output]]
+what = "What each finger motor should do"
+means = "Three for the thumb (swing, lift, bend) and one for the four fingers together."
+
+[[output]]
+what = "How much harder the fingers' strings should pull"
+means = "A motor is told a place. Fingers that stand short of their stop, or must stand hard at it, hold by pull: grip may ask each of the fingers' two strings to pull so many newtons harder than its place asks. Added on 23 November with Hand 3."
+
+[[output]]
+what = "A small move of the hand"
+means = "Used while taking and putting down, ignored while holding."
+
+[[output]]
+what = "Done"
+means = "Yes or no: is this order finished?"
+
+# The rules on a thing's measurements, kind by kind (the road's second step). Each says which things it is for, what the
+# hand does differently, and why; `state` says whether it is built and checked. Never a rule for one named thing.
+[[rule]]
+kind = "A narrow standing thing, taken from the side: so narrow that the fingers go right round it (with this hand, up to about 50 mm wide)"
+does = "The fingers close round it first and draw it into the corner between the palm and the fingers, pulling hard enough to bend tightly round it. The thumb waits, then comes down over the fingers, as a person's does round a thin jar. Letting go, the thumb lifts off first and then the fingers open."
+why = "The fingers are 98 mm long: round a thing under about 50 mm their tips come all the way back to the front, which is where the thumb would press. When both closed together the fingers stopped on the thumb, the hand made a ring wider than the thing, and what it felt was its own fingers."
+state = "Built and checked on 21 November: a small long cylinder and a small long cuboid, both standing, go from never lifted to lifted and set down in all 14 tries. A narrow jar that is not in the set works too."
+
+[[rule]]
+kind = "A heavy standing thing, taken from the side: one that needs more than 6 newtons from each side (over about 325 g), round or a box"
+does = "The hand first slides along its fingers until its thumb, standing straight out of the palm, touches the thing. Then the fingers close and draw the thing against the palm and that thumb, and only then the thumb closes round the front. Fingers that end up folded to their stop are held there hard, so that the thing cannot push them open. But a finger at its stop does not squeeze: a box that stands square between the thumb and those fingers is pressed by the fingertips, whose own string closes the outer joints onto its face and pulls all four alike. The thumb stands as a wall, but it gives way downwards, so it is the fingers that carry. Round a box the thumb's outer joints close less than round a round thing: it is to lie along the box's face, and curled further its tip hooks round the far corner and nudges the box as it lets go. Where the fingers get far enough round a round thing to press it into the palm (up to about 78 mm wide), their outer two joints pull harder, by the thing's weight; round a wider thing they pull lightly."
+why = "Every finger pushes a wide thing towards the wrist, and only the thumb pushes back. A thumb that presses gives way when the thing leaves the table, and the thing shifts 5 to 15 mm in the hand; a thumb standing at the end of its travel does not. And a motor told \"fully closed\" pulls its string only 40 newtons, whatever it could do: folded to their stop the fingers held 3 newtons, and the thumb pushed a box through them."
+state = "Checked on 23 November with Hand 3. All 14 tries: a medium long cylinder standing (350 g), a large one (90 mm, 1000 g: 12 before the fingers were held hard), a medium long cuboid standing (1050 g). Since 2 December also a large long cuboid standing (85 by 45 mm, 520 g): pressed by its fingertips it moves 3 mm in the hand at most, at 350 and 700 g too."
+
+[[rule]]
+kind = "A standing box, taken from the side"
+does = "The hand takes it across its narrower side, thumb on one face and fingers on the other, and stands it in the hand by that side: its near face just clear of the thumb, its far face under the fingers. A box that sticks out past the fingers is pressed harder: by how far its middle is beyond the middle of the fingers' hold, over a quarter of the fingers' length."
+why = "The old calculation stood a box in the hand as if it were round, by how far it sticks out of the palm. And a box 190 mm deep has its middle 46 mm beyond the fingers' hold: pressed only for its weight it dipped 11 degrees and slid 19 mm at every lift."
+state = "Checked on 23 November: a large flat cuboid standing (190 by 60 mm, 400 g) goes from no try to all 14, slipping half a millimetre; the same at 600 g and one 220 mm deep too. Not general: made-up boxes 150 by 60, 190 by 40 and 120 by 60 mm still slide in most tries. A box wider than 48 mm is held at its near corner by the fingers and halfway out by the thumb, which are not opposite."
+
+[[rule]]
+kind = "A standing box wider than fits square in the hand (more than 48 mm between thumb and fingers), taken from the side"
+does = "As for a heavy thing: the hand brings its standing thumb to the box, the fingers close first and draw the box against it, then the thumb closes."
+why = "Between the thumb and the fingers folded at their first joints there is room for 48 mm. Round a wider box the fingers go round its far corner and push it towards the wrist, onto the thumb, whatever it weighs. Pulling harder with the outer joints bends the fingertips round the corner so that they press with their ends: worse."
+state = "All 14 tries: a medium proportional cuboid (70 mm, 120 g), a medium long one standing (70 mm, 1050 g)."
+
+[[rule]]
+kind = "A wide round standing thing, taken from the side: too wide for the fingers to go round, not heavy (a toilet roll, a grapefruit)"
+does = "The fingers and the thumb close together, each until it presses as hard as the thing's weight needs; then the fingers' outer joints close round it. Fingers that have felt the thing and then feel nothing go on closing."
+why = "This is the old project's closing, kept. One thing was put right on 2 December: its fingers stopped for good at their first touch. The thumb pushes a grapefruit into the palm past the fingers' first segments; they felt it for a moment, stood where they were pressing nothing, and the fruit was held between thumb and palm and fell at the lift."
+state = "All 14 tries: a large proportional cylinder standing (105 mm, 100 g), a large sphere (96 mm, 350 g; also at 500 g and 86 mm)."
+
+[[rule]]
+kind = "A thing pinched from above: narrow enough for the hand, up to about 45 mm across"
+does = "The palm is level. The four fingers stand straight down at their stop, a flat wall as tall as they are long, on one side of the thing; their ends go down to just clear of the table. The thumb comes in open on the other side, leans in from its root until it has settled against the thing (its middle joint straight), and presses as hard as the thing's weight needs; its string keeps its last segment at the planned tilt. The thumb is swung so that its tip stands inside the row of fingertips, a finger on each side of it. Against a thing with upright sides it is swung at least 10 degrees, where the hand then still opens 5 mm each side: the thumb's root is a spring, and when it is pressed its point gives way along the arc it leans on. Swung so that its face is square to a wide thing, that arc is 44 degrees off square, and every press drags the point along the thing; at 10 degrees the face and the arc are about equally off, 20 and 24 degrees. A round thing lying down is pressed at the height of its middle, with the fingertips' ends below that. For a short thing the hand is put a few millimetres along the row of fingers, so that the thumb's slanted face touches it at its own middle. A disc standing on its rim (a roll of tape) is pinched across its two flat faces. As the thumb leans in, its end rises (it swings about its root); the hand sinks by as much, so that the thumb's end comes to the thing level and does not drag that side of it upwards. Near the table, where the open thumb's end hangs 5 mm lower than the fingertips' and is what lands, this also brings the fingertips' ends down to the table, so that a thing cannot slide in under them. The fingers are held at their stop only as hard as the thumb presses at that moment: held with their whole pull from the start, they went past their stop and folded into the thumb before the hand had reached a heavy thin thing. Where the hand comes in less open on each side than a thing may stand off (5 mm: a thing 44 mm wide or more), it feels whether what it lands on is the table: if a finger's or the thumb's end touches more than 2.5 mm before the table should come, or the side that touches is not the hand's lowest (the open thumb's end hangs lower than the fingertips', so the table would have met it first), the hand lifts 1.5 mm, steps a few millimetres away from that side and comes down again. If it now gets lower, the first touch was the thing itself, and the hand stays where it stepped to; if not, it was the table, and it steps back. The same while the hand is still moving in to a tall thing: an end that touches then has come down on the thing's top, and the hand stops, goes straight up until that end feels nothing, steps away from that side and goes on. Letting go of a thing that can roll, the thumb backs off slowly for as long as it feels the thing and the wall of fingers draws back at the same pace; a thing that stands is let go at once. As the thumb opens, the hand rises by as much as the thumb's end would otherwise come lower (7 mm for a full opening: it swings about its root, high above), so that the end leaves the thing level and not downwards along its side."
+why = "With the thumb as long as the fingers the two tips meet with the palm level. With the long thumb they could not: its tip hung 3 cm below the fingertips, so the whole hand tipped 22 to 36 degrees and the fingers leant like a ramp. A flat upright wall on one side and a point on the other holds a standing thing upright."
+state = "Built on the night of 23 November. All 14 tries: tea light, lip balm, thimble, dice, carrot, cucumber, cork (standing and lying), matchbox (lying and on its edge), toothpaste box, lipstick box, stock cube, gherkin, banana, cherry tomato, egg, tape roll on its edge, and since 2 December a macaron (45 mm: the hand opens only 4 mm each side of it) and a phone on its edge. The toothpaste box fell to 10 of 14 when the simulated joints were made to stop firmly, and passes again with the thumb swung 10 degrees (also at 160 g and 100 mm long). Not taken by it: low things lying down (a marker, a grape, a table knife: the thumb's point cannot get down to their middle); they are taken by the pinch below."
+
+[[rule]]
+kind = "A low thing lying down, pinched from above with the fingertips curled: one so low that with straight fingers the thumb's point would press above its middle (a marker, a grape), or at its top (a table knife)"
+does = "The four fingers curl their outer joints a little and stand a few degrees short of their stop, so that they have room left to close; the thumb is bent to its pinching shape and then stands still, a post. The shape is planned for the hand as it is when it presses: the curl is the one at which the thumb's point and the fingertips' stand level with each other, low on the thing. The hand is turned 5 degrees to the thing, its little finger's end away from it, as a person's is when picking up a pen: the index and middle fingers, which the thumb stands between, do the squeezing. The hand comes down open (the fingers swung out), lands on the table by feel and lifts its tips a millimetre; from then on it keeps them at that height by its own joint angles. It slides sideways until the thumb touches the thing, or as far as it came in open. Then the fingers close until they touch, and squeeze: their string pulls harder, step by step, until both sides feel the press asked for, at least 1.8 newtons. As the thumb's middle joint straightens under the press, the whole hand follows by as much, so the thumb's point stays where it met the thing. The strings of the hooked fingertips and of the thumb are held by what the joints say, so that the thing's weight does not drag them open. Letting go is the taking backwards, the thumb standing still."
+why = "The thumb is as long as the fingers and its root is 56 mm from theirs. To reach straight fingers it must lean in, and leaning lifts its tip: its point is never lower than about 10 mm above the fingertips' ends. Curled a little, the fingertips come in and up to meet the thumb. This hand has three strings for the four fingers' twelve joints, and one for the thumb's two outer joints: pressed, every finger and the thumb changes shape (the middle joint straightens, the last joint hooks), the thumb's point going back 8 mm and a fingertip up to 13, softly. Squeezing with the thumb (the first build, 23 November afternoon) could not work: the curled fingertips opened and let a table knife be shoved 10 mm across the table. The fingers' first joints pulled by their string are the strong part and can follow a thing, so they squeeze. And because the four fingers share their strings they press equally, their push centred at the middle of the row, where the thumb cannot stand (it reaches 11 mm inside the row at the most): a long thing held by all four turned 10 to 15 degrees in the hand. With the hand turned a little, the ring and little fingers stand back and it turns under 2 degrees."
+state = "Built on the night of 23 November. A marker passes all 14 tries (never lifted before), and a grape goes from 12 to 14. Both roll 36 to 40 mm away when the hand lets go (the bent thumb springs back, and the fingers flick them as they open): they pass as \"moved on the table\". Tried on things outside the set: a 14 mm pen and a 16 mm rod pass every try; a 12 mm rod 10 of 14. A table knife is lifted, carried and set down in 12 of 14 tries, but rolls 11 to 16 degrees about its own length as it leaves the table (5 are allowed): its two sides are only 12 mm high, and the fingertips, which give 2 to 3 mm, end at another height than the thumb. Not lifted by this pinch or the one above: a round thing lying down 18 to 20 mm thick that weighs 60 g or more. Out of reach by the hand's measurements: a chopstick (6 mm), a stick of gum (3 mm), a chocolate button (7 mm): the thumb's point is never under 5 mm above its own end."
+
+[[rule]]
+kind = "One of the lowest things lying down, tried with the very ends of the thumb and the fingertips: lower than those round ends are thick (9 mm), but not so low that an end could only press it down (a chocolate button, 7 mm)"
+does = "The fingers stand straight at their stop, the same rigid wall as in the pinch from above. The whole hand is tilted about the row of fingertips, its wrist's side lower (12 degrees for a chocolate button), until the thumb's round end comes down to the table beside the fingers' ends, the two level with each other. The hand comes down with the thumb leant right back, lands by feel on the thumb's end and lifts half a millimetre; from then on it keeps its lowest point there by its own joint angles. As the thumb leans in, its end slides along the table, and the fingers' ends come down to the table 6 mm beyond the thing, so that they never come down on it. The thumb's end sweeps the thing along the table to them, and the two ends meet it with their lower curve, below their own widest points. It is tried only if neither press would point more than 30 degrees below level: a press on the lower curve of a round end also pushes the thing down, and the skin's friction must hold against that."
+why = "The owner, 24 November: pinch with the fingertips themselves, not the insides of the fingers; not a new thumb tip. The thumb's widest point is never under 5 mm above its own end, a fingertip's 4.5 mm, so a pinch that wants those points on the thing's side takes nothing lower. Curled fingertips were tried first and cannot do it: pressed at its very end, a curled fingertip's two outer joints fold open (the four fingers share one string for them, and the fingers that touch nothing take up the slack), and the fingers that miss the thing run on over it. Only joints standing at a stop are rigid, so the fingers stay straight; and with the palm level a thumb as long as the fingers cannot bring its end down beside theirs (its root is 56 mm from theirs), so the hand tilts, as a person's does picking up a coin. Where each end meets the thing is worked out from the end's real shape and place: a round bar lying across, 9 or 10 mm thick, which on the thumb often stands on one corner."
+state = "Built on the night of 24 November. It lifts nothing yet in the simulation as it is: a chocolate button, lifted 2 cm, 0 times of 7. What stops it is the simulated skin, not the hand: the skin sinks about 3 mm before it presses the 0.3 newtons the hand can feel (a real soft fingertip gives a few tenths of a millimetre), a thing 7 mm high disappears into it, and the thumb slides over. With a firmer skin, as an experiment only (0.3 newtons at 0.3 mm), the button is lifted in 4 of 7 placements; in the other three it is pressed from both sides, 0.1 newtons each, and stays on the table. Not tried at all: a stick of gum (3 mm: an end can only press it 30 degrees downwards or more; with the firmer skin the thumb slid over it every time) and a chopstick (6 mm: no shape found in which the two ends come that close and press it within 30 degrees). The question about the skin is on \"For you\"."
+
+[[rule]]
+kind = "A wide thing taken from above: wider than that pinch takes, up to about 110 mm"
+does = "The thumb stands straight down on one side as a post, leaning 6 degrees inwards and straight in itself. The fingers are opened wide on the other side and curled, so that their last segments stand upright. The hand comes down, lands its tips on the table by feel and slides sideways until the thumb touches the thing. Then the fingers close until their tips touch, and squeeze: their string pulls harder, step by step, until the thumb feels the press the thing's weight needs. The thumb is told to lean in by exactly what the fingers are told to press, at the same moment, so it stays where it was. The tips go six tenths of the way down a thing with upright sides, but never further than the fingers' last segment is long (21 mm): it is the fingertip that must lie on the side, and the middle segment must stay clear of the top edge. A round thing's tips go 10 mm under its middle. Letting go is the taking backwards: the fingers' pull is let off over half a second and the thumb is told back by the same at the same moment, then the thumb leans back until it feels nothing, then the fingers open. The thumb stands still; the hand moves off the thing."
+why = "The hand opens 48 mm with the fingers at their stop; wider, they stand short of it and nothing but their string's pull holds them, which was 1.2 newtons at the old \"fully closed\". Opened and straight, a finger leans in over the thing and presses on its top edge, down onto the table. A thumb that is bent a little straightens when pushed, and the thing is shoved across the table into it. The thumb's root gives 3 mm at its tip for each newton. And a round thing pressed level with its middle or above is squeezed out."
+state = "Built on the morning of 23 November. Things that had never been lifted with any hand: a block of butter (250 g), a food box (90 mm, 250 g), a jar lid, a sweet potato (300 g), an aubergine (350 g), a bun, and a can on its side (350 g). A tomato goes from 12 to 14. Not as it should be yet: on a thing with upright sides the thumb meets the top edge with its inside and presses partly downwards there; it holds, but a person's thumb presses the side, lower. Open: a tuna can (12 of 14), a phone lying flat (12 mm high: the tips ride up over its edge), a long roll (held, turns 13 degrees). A small bread loaf (90 mm wide, 80 high, 260 g) is taken in every try since 1 December, the tips 32 mm down its sides, but with little to spare: the thumb presses its very top edge and the fingers use nine tenths of what the skin can hold; the same loaf at 400 g slides 9 mm in the hand, and one 95 mm wide turns 7 to 10 degrees. The film of each shows it; the numbers are in the check."
+
+[[rule]]
+kind = "Replaced with the long thumb (Hand 1 and 2, until 23 November): the pinch with the thumb's flat upright and the fingers leaning, its firmer form for a box lying down, and the whole hand laid over a round thing"
+does = "The hand was tipped so that the thumb's flat last segment stood upright against one side of the thing, and the leaning fingertips pressed the other with their edges. A heavy round thing lying down was taken with the palm over it and the fingers hooked round its far side."
+why = "They were shaped round a thumb 3 cm longer than the fingers. What was learnt with them still holds and is used above: the thumb settles when it presses (its middle joint straightens, its last joint bends more), it slides along the row of fingers as it leans in, and the fingers hold only as hard as their string is told to pull."
+state = "With Hand 2: a cork and a stock cube every try, a toothpaste box every try, a matchbox on its edge 13 of 14, a thimble and a dice 12, a lipstick box 10, a lip balm 8; a cucumber 2 and a can on its side 2 to 10."
+
+[[rule]]
+kind = "Not built: a thing too low or too thin to take straight off the table (a chopstick, a stick of gum, a book, a table knife, a chocolate button, a grape)"
+does = "Nothing yet. The way it is to go (yours, 1 December): the thing is drawn along the table to its edge, by a path that goes round the other things on the table, until part of it sticks out over the edge; there the hand takes it from below, the thumb on top. A book is first moved a little so that it can be taken along its shortest side."
+why = "A person does the same. A stick of gum is 3 mm high and the round fingertips are 9 and 10 mm thick: on the table they can only press it downwards. A chopstick is 6 mm: the two ends do not come that close with every joint at a stop. A book lying flat is 150 mm across and the hand opens about 110. A table knife is lifted, but its 12 mm side between a bent thumb and curled fingertips makes it roll 8 degrees as the table lets go. A grape is lifted too and rolls away when let go. From below, at the edge, none of this matters."
+state = "Not begun. It is a wholly different grip, and it needs what the simulation does not have yet: a table with an edge, other things on it, and a way of moving a thing along the table on purpose. These six are shown apart on the Grip page and are not counted."
+
+[[rule]]
+kind = "For two hands, later: things as wide as one hand opens"
+does = "Nothing. The bread loaf and the paper towel roll were made smaller on 1 December (90 and 100 mm across) so that one hand takes them; both pass every try."
+why = "The hand opens about 110 mm. You said: the large ones will be held with two hands in the future, a third kind that is not thought about now."
+state = "Not begun."
+
+# What grip does not do.
+[[not_grip]]
+what = "Choosing where the hand starts, or from which direction"
+
+[[not_grip]]
+what = "Lifting and carrying: moving the hand from one place to another"
+
+[[not_grip]]
+what = "Deciding which thing to take or where to put it"
+
+# The neural network that is to copy grip (begun 2026-12-02: the owner, "Network now").
+[[network]]
+what = "What it is"
+means = "The same question and the same kind of answer as grip, asked every hundredth of a second. 105 numbers go in; three plain layers of 512 numbers each, every number of one layer joined to every number of the next (about 590 000 joins, which are what the teaching sets); 19 numbers come out. It has no plan, no steps and no rules: it only says what the motors should do next and where the wrist should be next."
+
+[[network]]
+what = "What it is asked"
+means = "105 numbers, every hundredth of a second. The order (3: take, hold or put down). The thing (10): which of the three shapes, whether it stands or lies, whether the hand comes from above, its three measurements, its weight; never a name. The clock (1): how long it has had this order. Where the thing is, seen from the hand (3), and how it is turned (6). Where the hand is from where the thing was first seen (3), and how it is turned (6). Which way is down, seen from the hand (3), and how high the hand is (1). How far the wrist is behind where it was last told to be (3). What the skin feels (19: three pads on each of the four fingers, three on the thumb, four on the palm) and what the five fingertips' ends feel (5). How hard each of the three strings pulls (3), how far each has been told to close (3), where the three turning motors stand (3: the spread, the thumb's swing, the thumb's lean). Every joint's angle (21). Whether the thing touches the table (1). And its own last answer about the fingers (11). No picture, no plan, and nothing of what it did before the last tick."
+
+[[network]]
+what = "Its note"
+means = "Grip's note holds its whole plan and where it is in it. The network's holds three things only: which order it has and for how long, where the thing was seen when it was told to take it, and its own last answer. So the network is not told everything the function is told, and two moments that look the same to it can have different answers from the function. That was a choice made on 2 December, and it is the main reason the network could not copy exactly (the next but two below: what the notebook is worth)."
+
+[[network]]
+what = "What it answers"
+means = "19 numbers, every hundredth of a second. How far each of the three strings should close (3: the fingers' first joints, the fingers' outer joints, the thumb). The spread, the thumb's swing and the thumb's lean, as angles (3). Where the wrist should be next, as a step from where it was last told to be: a move in millimetres (3) and a turn (3), never more than 3 mm and half a degree in one tick, which is as fast as the function ever moves it. Whether the hand is moved at all (1). Whether the order is done (1). Whether the fingers are held at their stop by a pull, and how hard (2). Whether the two fingers' strings are to pull harder than their place asks, and how hard each (3)."
+
+[[network]]
+what = "How it is taught"
+means = "First by watching: every one of the 14 tries of each of the 44 things is run with grip as it is, and every hundredth of a second of it is written down, what grip was asked and what it answered. The network is shown these and corrected towards grip's answer. Then in turns, by doing: the network is put in charge of every try, and grip is asked beside it, on the same senses, what it would do at each moment the network comes to. Those moments, with grip's answers, are added to what it is shown, and it is trained again. In the first turns grip's answer is the one carried out on some of the ticks (half, then a quarter, then a tenth), so that the hand does not stray too far for grip to say anything sensible. Two tries of each thing are kept out, to measure how well it copies a try it has not seen."
+
+[[network]]
+what = "How it is tried"
+means = "Put in the function's place and given the same 14 tries of each thing, judged the same way; the Grip page has a switch between the two, each with its own marks and films. And on 17 things it has never been shown, which lie between the 44 in size and weight (a jam jar between the salt shaker and the can, a plum between the cherry tomato and the egg): those are the test of whether it has understood anything."
+
+[[network]]
+what = "Where it stands (3 December, after the night)"
+means = "The network shown is the one after two turns of teaching. On the 44 things it was taught: 14 pass every try and 324 of 616 tries, a half (6 clean, 8 moved on the table). The two tries of each thing kept out of the teaching go no worse than the twelve taught (56 against 52 in a hundred). On the 17 things in between, never shown: 4 pass every try (a cheese block, a small carton, a kiwi, a biscuit) and 109 of 238 tries, a little under a half. It is much better from the side (84 tries in a hundred) than from above (42): the pinch from above for small things, where a millimetre matters, still fails on nearly all of them. When it fails, the thing is mostly not lifted at all, or slips in the hand. It also says an order is done late: a take lasts half a second to two seconds longer than the function's. A third turn made it worse both times it was tried (154 tries), so it was not kept. The first night that fall ran on unseen for three turns, because the network was being taught to jump the wrist tens of millimetres in a tick; that is mended (the step is bounded), and the third turn still falls. Why is not known yet. The likely cause: the function beside it remembers its own plan, and when the network steers almost alone the hand is no longer where that plan thinks it is, so what the function says no longer fits the moment. Watching only, before any turn: 15 of 112 tries. The function itself on the 17 in between: 14 pass every try, a jam jar 13 of 14, and two it cannot lift at all (a cracker box and a plantain, about 50 mm wide and lying down); the network lifts the plantain 4 times of 14."
+
+[[network]]
+what = "Grown instead of guessed (3 December)"
+means = "The owner's idea: begin with two small layers, teach it until it gets no better, make it wider or deeper in a way that changes none of its answers, teach again, and go on. Eight sizes, from two layers of 128 numbers to six layers of 1024 (165 times as many joins), taught only by watching the function's own tries. The drawing above shows it: every size copies a little closer than the one before, and the curve bends flat long before zero. From the smallest to the largest the typical miss falls from one hundredth of a string's travel to six thousandths, from 0.21 to 0.06 degrees, and from 0.019 to 0.010 mm a tick for the wrist. Where the miss sits says why: at a typical moment even the largest network is very nearly exact (0.15 hundredths, 0.003 mm), and nine tenths of the strings' miss is in one moment in a hundred, the few ticks where the function starts a new step of its plan. The network cannot know to the tick when that is; a bigger network does not help it know. Put in the function's place, taught only by watching: 61 of 616 tries at the size it has had so far, 126 at the largest. Taught by doing as well, the size it has had passes 324. So size helps a little, and teaching it its own moments helps far more. Honest limit of this measurement: each size was stopped when it improved by less than a hundredth in four times through the examples; with more patience the larger ones may come a little lower."
+
+[[network]]
+what = "What the function's notebook is worth (3 December, noon)"
+means = "Measured by teaching the same network (three layers of 512, the same thirty times through the function's own tries) three ways: asked what it is asked today; asked also which step the function is in, for how long and how far along its path; asked also the whole notebook. The typical miss on the strings: 0.81 hundredths of their travel, then 0.42, then 0.27 (on the tries kept out: 0.85, 0.45, 0.30). The thumb and the spread: 0.16 degrees, 0.13, 0.12. The wrist: 0.015 mm a tick, 0.012, 0.010. Before, eight tenths of the strings' miss lay within five ticks of a sudden change in the function's answer; with the whole notebook, one tenth. So the notebook is two thirds of the strings' miss and nearly all of the miss at the sudden changes; knowing the step alone is half. What is left is spread evenly and is the ordinary kind that a bigger network and longer teaching wear down. Honest limits: only watching was measured, not the network in the function's place; and to use the notebook in the function's place the network must write it too, tick after tick, which is not built. The answer \"done\" is still said on the right tick only a third of the time (345 of 1056) even with the whole notebook."
+
+[[network]]
+what = "The same question and the same answer, notebook and all (the owner, 3 December; built, not yet working)"
+means = "The owner: what the function is asked, the network is asked; what the function answers, the network answers; the memory too. Built the same afternoon, beside the first network (which is still the one on the Grip page). The notebook is one row of 218 numbers, the same for every way of gripping: 144 numbers, 27 that say whether an entry is there, 47 for words (which step, which closing, what the closing is doing). The network is asked the moment and that row, and answers the motors, the wrist and how the row changes. Where it stands: handed the function's own notebook at every tick it copies the strings two to three times closer than the first network (0.36 hundredths of their travel on tries kept out, against 0.85). Writing its own notebook, in the function's place, it passes none of the 616 tries yet: it takes its shape and goes in on the right tick, lifts the thing in 78 tries, and then loses the thread. Three faults were found and put right on the way. One: at the tick where the function changes step, one network half changes (the step's word stays, the clock is half put back); so there are two networks, the first decides the yes-or-no entries, the words and the clocks, the second, told that decision, answers the rest. Two: a network that misses a change by one tick is in a moment the function is never in; because the function keeps nothing inside, it can be asked what it would do there, and it was, 23 451 times, and that is taught too. Three: the function changes step when a clock reaches a certain hundredth of a second, and a network cannot tell 0.38 s from 0.39; the five clocks are now kept as counts of ticks. What is left: the plan it makes in the first tick is off by a fifth of the difference between one thing and another, and after going in its notebook goes to steps that do not follow. The next piece, teaching it by doing with the function reading the network's own notebook, was built and run in the night of 3 December: it is two entries down."
+
+[[network]]
+what = "A change that comes late still counts (the owner, 3 December, evening; built, not enough alone)"
+means = "The owner: telling someone who comes one second late that he is wholly wrong, every day, teaches him nothing but to stay away. That is what the teaching did. The notebook's yes-or-no entries, its words and its clocks were taught as \"how does this entry change in this tick\", and the answer is \"it does not\" on all but one tick in hundreds; so the network learnt to say \"it does not\", and never once said that the fingers had met the thing, on the tick or after. The function itself does not need the exact tick: asked one to three ticks late, with the notebook as it was, it makes the change then in nine cases of ten. So the teaching is changed, not the function. Each such entry is now a choice (which step is it after this tick, has the thumb touched or not), the moments where one changes are shown as often as all the others together, and a change made up to three ticks late is taught as right by the function's own late answers. A step may only follow a step the function has gone to from it: an order of steps that cannot be does nothing. What it did, the network handed the function's own notebook: on the tries it was taught it now makes every one of the function's 24 377 changes on the tick, and says \"done\" on the tick every time (before: half the time); on the tries kept out, 3 796 of 4 029 changes and \"done\" 170 times of 176 (before 88). Asked late it makes 97 of 100. The price: it now also makes changes the function does not make, about 27 in a try of 890 ticks, most of them in the two clocks that count how long the hand has been calm. In the function's place it still passes nothing (three things tried, 42 tries; one of them broke the physics). Tried and taken out again: letting each change come up to two ticks early by itself; the step's clock then started again before the step changed, and the hand stood in its first step for 170 ticks. What this says: the cost was wrong as the owner said, and putting it right is not enough. The notebook is 60 choices and 150 numbers that must all stay right, with nothing to correct them, for 890 ticks; one wrong makes a moment the function was never in. Two ways on: teach it at the moments it reaches itself, with the function saying what it would do there (tried in the night of 3 December, the next entry); and make the notebook smaller, by having the function work out again each tick what it now writes down (not begun)."
+
+[[network]]
+what = "Taught by leading the hand, the function beside it (the night of 3 December; it made it worse)"
+means = "The idea: let the network lead the hand and write its own notebook, and at every tick ask the function what it would do with that very notebook; what the function says is what the network is then taught. One turn is: lead all the tries, teach both networks again, try it alone. Eight turns ran in the night, and the network alone was worse after every one. Before the night it got the thing off the table in 76 of 616 tries and passed 2; after a turn at most 12 and 4. Why, read from the night's own tries. Most of the notebook is worked out at a few moments and then only carried along: of its 144 numbers the function leaves 118 alone at more than 98 ticks in 100 (where the hand is to stand, the way in, the most a string may pull). The network does not carry a number, it writes it again at every tick, a hair off each time, and the hairs add up. An example: taking a salt shaker, the most a string may pull was written as it should be at the start and had wandered by more than 1 100 newtons five seconds later. And the function cannot put that right. It has no way of knowing the number is wrong: the notebook is its only memory, so it believes it, carries the wrong number on, and what the network is taught at that moment is that all is well. The teacher is blind exactly where the pupil is wrong. For the few numbers the function does write again at every tick, its answer is to throw the network's away, a change some thirty times larger than the usual one in its own tries, and those drowned everything else in the teaching. One thing was tried in the morning with no teaching at all: the carried numbers kept exactly as they were written, unless one of the notebook's choices changes at that tick. The network from before the night then passes 22 tries instead of 2 and lifts in 106 instead of 76; none of the 22 is among the 88 tries kept out of the teaching. So the wear is one cause, not the only one, and keeping the numbers still is a patch on the network's side. The cure is on the function's side: what is worked out once should be handed in at every tick, not remembered. Not measured in the night: the 17 things in between."
+
+[[network]]
+what = "The mover: a network moves the hand, the function decides (5 December)"
+means = "Your sketch from 4 December: a network that runs every tick and steers the hand, given the state but never changing it, and something else deciding the state. Built that way: the function still runs every tick, as always. It decides which step the hand is in, makes the plan, and writes down what it finds on the way. The mover is told all of that as the function leaves each tick, but not what the function told the hand (where the wrist should be, how far each joint should close, how hard the strings should pull); in its place it is told its own answer of the tick before. From that it answers the motors and the wrist. The function says when an order is done. It was taught only by watching the function's own tries, 40 seconds of teaching. On a try it was never shown it copies the strings to four thousandths of their travel and the wrist to six thousandths of a millimetre a tick, about three times closer than the first network. In charge of the hand: 462 of the 616 tries, 22 of the 44 things every try, the thing off the table in 544 (the first network's best: 324 tries and 14 things; the network that wrote its own notebook: 2). The two tries of each thing kept out of the teaching: 61 of 88. On the 17 things in between, never shown: 4 every try and 108 of 238 tries, no better than the first network (4 and 109); what it has learnt does not yet carry over to new things better. From the side nearly everything works. What fails: the small pinch from above where a millimetre decides (a marker never, a dice 5 times of 14, a toothpaste box never), and the heavy grip, where the function holds the fingers at their stop with several hundred newtons and closes the thumb round the thing (a wine bottle never: the mover asks for a tenth of that and does not close the thumb; few things are taken that way, so it saw few examples). Tried and not kept: making up moments where the hand is a few millimetres off the plan, with the function's answer there; worse every way it was tried. What is next: teaching it the moments it comes to itself, in the simulation, the function beside it saying what it would do; this time the function keeps its own notebook, so it stays a true teacher."
+
+[[network]]
+what = "What is not done yet"
+means = "Size is not what stands between it and doing exactly as the function: the moments where the function starts a new step are. Two ways to go at that: tell the network which step the function is in, as a measurement of how much that knowledge is worth; and give it a memory of its own, so that it can keep count as the function does. One fault found on the way is put right in the ordinary teaching since 3 December, but the network shown has not been taught again since: the answer \"the order is done\", which is yes on one tick in 440, counted 450 times as much as a motor when the network was corrected. The growing did not have that fault, and at the same size it copies twice as closely. More turns of teaching help only when the cause of the third turn's fall is found. Then a soft cost to train against. It is fitted with an ordinary training library (PyTorch); the first one was written out by hand, which was a mistake."
+
+# What the first version does not do yet.
+[[not_yet]]
+what = "Feeling the table"
+means = "Putting down, it knows the thing has touched the table from the simulation, not from what the fingers feel."
+
+[[not_yet]]
+what = "Squeezing harder when the hand is swung"
+means = "While holding, it keeps its hold by what the fingers feel; it does not use how the hand moves."
+
+[[not_yet]]
+what = "Letting go gently"
+means = "The hand simply opens. On 20 November a few fruits were made to let go with both sides together, by rules for those fruits by name; rules by name are gone, and the same thing by measurements is not done."
+
+[[not_yet]]
+what = "Being one plain piece of arithmetic"
+means = "Working out where the hand goes still asks the physics engine about distances, as the old project did. That is the biggest piece left to rebuild."
+
+# The order of the work.
+[[road]]
+step = "Build this function from the old project's grips, fed with measurements only."
+note = "It will be worse than the old 81 things at first, because their grips lean on numbers found separately for each thing."
+
+[[road]]
+step = "Fix it kind by kind until every designed thing passes."
+note = "Goal number one."
+
+[[road]]
+step = "Make the function simpler."
+note = "Goal number two."
+
+[[road]]
+step = "Train a neural network to answer as the function does, swap it in, then improve it in the simulation."
+note = "The examples come from real runs and variations of them; inputs that could never happen would only confuse it."

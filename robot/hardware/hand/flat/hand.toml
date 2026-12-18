@@ -1,0 +1,50 @@
+# The hand, as far as its description has moved here: the measurements that the calculations in robot/bodymap use.
+# The flat-fingered hand with soft fingertips (the one hand from here on). The rest of its description (every joint,
+# the thumb, the touch pads) is still the old grip project's model/hand.xml and config/hand.toml (old.toml).
+#
+# The hand's own directions: out of the palm; along the fingers; across the palm (index to little finger).
+# Tags: OLD = read off the old project's model, PHYSICS = follows from those.
+
+[palm]
+face_mm = 12.5              # OLD     the palm's face, out from the plane through the fingers' first joints
+knuckles_mm = 85.0          # OLD     the fingers' first joints, from the wrist along the fingers
+thumb_clear_mm = 32.0       # OLD     a thing's near side at least this far from the wrist along the fingers, so that the thumb, straight
+                            #   out of the palm by the wrist, passes beside it on the way in
+
+[finger]
+segments_mm = [46.3, 31.3, 20.6]    # OLD     the three segments, from the palm outwards (98 mm in all)
+stops_deg = [90.0, 100.0, 80.0]     # OLD     how far each joint bends towards the palm
+face_mm = 8.0               # OLD     a finger's inside face, out from the line through its joints
+end_mm = 4.5                # OLD     a fingertip's end is rounded off as a bar lying across it, of this radius: 9 mm thick
+first_arm_mm = 2.25          # OLD     the lever of the one string that closes all four fingers' first joints, at each of them
+outer_arms_mm = [1.75, 1.25]        # OLD     the levers of the tendon that closes the two outer joints, at each of them
+outer_springs_Nm_rad = [0.015, 0.02]   # OLD     the springs that open those two joints again: the tendon must pull against them before the
+                            #   segments press anything
+
+# Hand 3 (the owner, 2026-11-23): the thumb as long as the fingers, and every motor strong enough for the hand to
+# carry a kilogram ("vi har redan ideella servon ändå": do not hold the hand back by a weak motor). These go over the
+# old project's own numbers when its hand is built (robot/hardware/motors.py `over_old`), so its files stay as they are.
+# OWNER = the owner's decision; PHYSICS = follows from it and the hand's measurements.
+[thumb]
+end_mm = 5.0                # OLD     the thumb's tip ends the same way: a round bar across, of this radius
+length_of_old = 0.77        # OWNER   the thumb's three links at this much of the old project's 127 mm: 98 mm, as long as the fingers.
+                            #   At 127 mm the palm had to tip 22 to 36 degrees in every pinch for the two tips to meet; by the
+                            #   hand's map they meet with the palm level at 0.75 to 0.8, and no longer face each other under 0.7
+
+# What a kilogram needs: pinched on two sides with the skin's friction (0.8) it must be pressed 6.1 N a side at the
+# least, 12 N with a margin of two. That is 12 N at the four fingertips together, 98 mm from their first joints
+# (1.2 Nm), and 12 N at the thumb's tip, 98 mm from its root (1.2 Nm).
+[motors]
+first_joints_pull_max_N = 600.0     # PHYSICS the most the motor pulls the one string that closes all four fingers' first joints. On its
+                                    #   2.25 mm lever: 1.35 Nm for the four fingers together, 13.8 N at the fingertips in all. (80 N until
+                                    #   2026-11-22: 0.18 Nm, what one 9-gram model servo gives; 160 N until 2026-11-23)
+outer_joints_pull_max_N = 320.0     # PHYSICS the most the motor pulls the one string of the fingers' eight outer joints (80 until 2026-11-23):
+                                    #   3.4 N at each fingertip, 40 mm from its middle joint, on that joint's 1.75 mm lever
+thumb_root_torque_max_Nm = 1.5      # PHYSICS the most the motor at the thumb's root turns it in and out of the palm: 15 N at the thumb's tip
+                                    #   (0.3 until 2026-11-22, 0.6 until 2026-11-23)
+thumb_swing_torque_max_Nm = 1.0     # PHYSICS the most the motor that swings the thumb round the palm's face turns it (0.3 until 2026-11-23)
+thumb_string_pull_max_N = 120.0     # PHYSICS the most the motor pulls the string of the thumb's two outer joints (40 until 2026-11-23): on
+                                    #   the last joint's 6 mm lever 0.72 Nm, 29 N at the middle of its last segment
+stop_pull_N = 40.0                  # OLD     "fully closed" pulls the fingers' string this hard with the fingers at their stop (the old
+                                    #   project's 10 mm past the stops at 4000 N/m): 1.1 N at the fingertips in all. Grip may ask for
+                                    #   more, up to the motor's most (robot/hardware/motors.py `send`: `stop_pull_N`)

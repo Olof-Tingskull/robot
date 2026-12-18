@@ -1,0 +1,385 @@
+# The project's log: every piece of work, oldest first. The website's Timeline shows it, with where each piece's time
+# went (measured from the chat's own record by web/worklog.py, never written by hand) and the checks of all the things
+# (docs/checks.toml, which the check writes itself).
+#
+# Add an entry when a piece of work begins: the owner's message that started it, its clock time to the minute, and
+# what it is in plain words. Fill in `result` and `outcome` when it is reported. Never a name from the code.
+#
+#   began     when the owner's message that started it arrived (local time)
+#   asked     the owner's words, or what they amount to
+#   what      the piece of work, in a few words
+#   result    what came of it, as the report said it
+#   outcome   solved | partly | not solved | answer | tool | changed the hand | begun
+#   timed     false: from before this chat, so there is no record of where its time went
+
+# The hand's versions. A new one for every change to the hand itself (not to how it is used).
+[[hand]]
+since = "2026-11-21"
+name = "Hand 1"
+what = "The flat-fingered hand with soft fingertips, as the old grip project had it. The thumb is 127 mm long, the fingers 98 mm. The motor that closes the four fingers' first joints pulls 80 newtons; the motor at the thumb's root turns with 0.3 newton metres."
+
+[[hand]]
+since = "2026-11-22T22:40+01:00"
+name = "Hand 2"
+what = "The same hand with its two weakest motors twice as strong: 160 newtons on the fingers' first joints, 0.6 newton metres at the thumb's root. Nothing about its shape changed: the thumb is as long as before."
+
+[[hand]]
+since = "2026-11-23T04:00+01:00"
+name = "Hand 3"
+what = "The thumb is as long as the fingers: 98 mm, where it was 127. Every motor is strong enough for the hand to carry a kilogram: the four fingers' first joints together 1.35 newton metres (0.36 before), the thumb's root 1.5 (0.6 before), and the strings of the fingers' outer joints and of the thumb in step."
+
+[[work]]
+began = "2026-11-21T09:00+01:00"
+timed = false
+asked = "A new project: one repository for the whole robot, a website that shows everything, grip as one function fed with numbers, and a designed set of things instead of 81 named ones."
+what = "The new project set up"
+result = "The repository, its layout and the website; grip as one function with three orders (take, hold, put down); 50 designed things. With measurements alone and no numbers found for single things, 9 of the 50 were lifted and set down every time."
+outcome = "solved"
+
+[[work]]
+began = "2026-11-21T20:13+01:00"
+asked = "Make grip work kind by kind, with rules on measurements; stop and report after each kind."
+what = "First kind: tall standing things, taken from the side"
+result = "A thin jar, a thin box and a heavy bottle went from failing to all 14 tries: the fingers close round a narrow thing first and the thumb comes over them; a heavy one is drawn against the thumb standing as a wall. A large 1000 g bottle still slid in the hand."
+outcome = "solved"
+
+[[work]]
+began = "2026-11-21T20:51+01:00"
+asked = "When looking from above everything is white: why not remove the lighting?"
+what = "Pictures from straight above without glare"
+result = "A tool for close stills of one run from four sides, the lamps dimmed where the camera looks down."
+outcome = "tool"
+
+[[work]]
+began = "2026-11-21T21:26+01:00"
+asked = "1 cm of sliding on the table is accepted; no committing; you choose the next kind. Then: remove the perspective in the pictures."
+what = "Second kind: standing boxes, taken from the side"
+result = "A box stands in the hand by its side between thumb and fingers, and a wide one is drawn against the thumb as a wall: three boxes went to all 14 tries. Stills are drawn without perspective, and the website says what the 14 tries are."
+outcome = "solved"
+
+[[work]]
+began = "2026-11-21T23:34+01:00"
+asked = "I don't have time to answer questions but please keep working."
+what = "Third kind: small standing things, pinched from above"
+result = "The thumb's flat last segment stands upright against one side and the fingertips press the other. A cork passed all 14 tries; a matchbox on its edge, a lipstick box and a lip balm 12, 9 and 7. Low things were still open."
+outcome = "partly"
+
+[[work]]
+began = "2026-11-22T02:36+01:00"
+asked = "Yes, go on (with the low small things)."
+what = "The low small things"
+result = "The hand backs off the table by what the closing thumb reaches, and the thumb leans in less for a low thing: a stock cube passed all 14 tries, a thimble and a dice 12 each. A tea light and a grape stayed open."
+outcome = "partly"
+
+[[work]]
+began = "2026-11-22T13:33+01:00"
+asked = "A brief of what has happened. Is there reason to change the hand? Why do some things fail only sometimes?"
+what = "A brief, and two questions answered"
+result = "Nothing is random: the 14 tries are 14 different set-ups, and each always goes the same way. Turning things is used up; what is left is in how the hand is built."
+outcome = "answer"
+
+[[work]]
+began = "2026-11-22T13:44+01:00"
+asked = "Do that (work out what a changed thumb would do) if you think it is best, then continue with the other objects."
+what = "Should the hand change? And the fourth kind: boxes lying down"
+result = "No simple change of the hand's shape makes thumb and fingertips meet flat (a shorter thumb, a moved thumb root, arched fingers: all worked out on the hand's map). A toothpaste box went from never lifted to all 14 tries. The table knife, the butter and the phone did not: the four fingers together resisted only about 1 newton."
+outcome = "partly"
+
+[[work]]
+began = "2026-11-22T21:37+01:00"
+asked = "Yes, go on (with long thick lying things and round ones that roll)."
+what = "Heavy round things lying down: looked into"
+result = "Not solved, and nothing changed. The cucumber was lifted 7 cm and fell out: the hooked fingers pulled with a third of their strength and the thumb was still soft. They sat at the edge of what the hand's motors gave."
+outcome = "not solved"
+
+[[work]]
+began = "2026-11-22T21:51+01:00"
+asked = "Stronger hand first."
+what = "The hand made stronger"
+result = "Hand 2: the two weakest motors twice as strong. No thing lost a try; a big bottle went from 11 to 13 of 14 tries, a grapefruit from 8 to 12, a lip balm from 6 to 8. The lift now waits until the hand is at rest."
+outcome = "changed the hand"
+
+[[work]]
+began = "2026-11-23T02:25+01:00"
+asked = "Yes, go on (with the cucumber and the can on its side, now with the stronger hand)."
+what = "The cucumber and the can on its side again"
+result = "Not solved, and nothing kept. Strength no longer stops them: in trials the cucumber is held and carried, but it swings round in the hand, because the place of the hand is planned for the thumb's shape in the air and not the shape it has when it holds."
+outcome = "not solved"
+
+[[work]]
+began = "2026-11-23T02:47+01:00"
+asked = "Butter and phone."
+what = "A wide box lying down (butter, phone): begun"
+result = "Stopped by the owner after six minutes. The rule is written down on 'How grip works' as planned, not built."
+outcome = "begun"
+
+[[work]]
+began = "2026-11-23T02:54+01:00"
+asked = "What takes the time? We need a chart of what you do when you work, a timeline of the project, and a log of every version of the hand and everything that gets better. And the long round things should be gripped from above, not from the side."
+what = "This log, the Timeline page, and long round things from above"
+result = "The Timeline page: every piece of work with its time measured from the chat's own record, every check of all the things, the hand's versions. The check now writes its own line. The sweet potato and the aubergine come from above; from above no way of gripping is worked out for them yet."
+outcome = "tool"
+
+[[work]]
+began = "2026-11-23T03:20+01:00"
+asked = "A real waterfall: one long timeline, newest at the top, proportional steps, marks where I wrote, where we achieved something and where the hand changed; writing code apart from writing notes; no sleep. Less text on the whole site, one title a page, answered questions gone, the grid straight to a thing with Back keeping its place."
+what = "The Timeline as one long line, and the website cleaned"
+result = "The Timeline is one long line with marks. Every page has one title and far less text; the three answered questions are gone; a mark in the grid opens the thing and Back returns to the same place."
+outcome = "tool"
+
+[[work]]
+began = "2026-11-23T03:33+01:00"
+asked = "This is still not a line. One line in the middle, no breaks with text; marks as ticks on it with a small box out to the right or left; a squiggle where time is left out. Now it looks like a table."
+what = "The Timeline as one unbroken line"
+result = "One line down the middle of the page, its colour what was being done; ticks with small boxes beside it (your messages on the right, results and the hand's versions on the left); a squiggle where time is left out."
+outcome = "tool"
+
+[[work]]
+began = "2026-11-23T03:45+01:00"
+asked = "The Timeline is good. Change the hand first: the thumb far shorter, and make the hand strong, it must carry 300 g and up to 1 kg. Then build yourself better ways of seeing what happens in a grip than pictures alone, write on each run what happened, and go through every thing. Work through the night."
+what = "Hand 3, ways of seeing a grip, and the things one at a time (the night's work)"
+result = "33 of the 50 things pass every try, from 18. The thumb is as long as the fingers and the hand carries a kilogram. Every run can now be read from its forces, in words, and each film has its story under it. Two new ways from above: a pinch with the palm level, and for wide things the thumb as a post with the fingers opened wide. Butter, a food box, a sweet potato, an aubergine, a can on its side and six more are lifted for the first time. Thin things lying down and the biggest things are not solved."
+outcome = "partly"
+
+[[work]]
+began = "2026-11-23T07:13+01:00"
+asked = "Many things are pushed away when the hand lets go: the thumb shoves, or the fingers let go too fast, and every round thing rolls off. For the things that fail only sometimes I see a film where it works, so I cannot tell why they fail. Some films will not load. And going back to the grid I am at the top again."
+what = "Letting go, films of the failing tries, and the grid keeping its place"
+result = "Things that only moved on the table went from 11 to 7, clean ones from 22 to 26: in the wide grip the fingers had let go while the thumb was still told to press, and in the small pinch the wall of fingers sprang back. A cork on its side, a can on its side and a grape still roll off. Each thing that fails only sometimes now shows a film of a try that fails, with which try it is and one that works under it. Six empty films are gone. The grid comes back where it was scrolled."
+outcome = "partly"
+
+[[work]]
+began = "2026-11-23T08:10+01:00"
+asked = "Leave the 14 tries as they are (why 14?). Add a little rolling resistance, not too much. Could the hand feel its way to a thing that stands a little off? Then go on until every thing is picked up."
+what = "Rolling resistance, and the hand feeling its way to small things"
+result = "36 of the 50 things pass every try (33), and 33 of them are clean. A lying cylinder has a little rolling resistance and every one now ends within 1 cm of where it was set down. A lip balm, a thimble and a dice pass every try: the thumb's slanted face is aimed so that it touches them at its own middle. A tape roll on its edge is pinched across its flat faces. Feeling its way with the fingers first is built but switched off: it helps a dice and hurts a grape."
+outcome = "partly"
+
+[[work]]
+began = "2026-11-23T13:17+01:00"
+asked = "Thin things next."
+what = "Thin things lying down: a marker, a chopstick, a table knife, a stick of gum, a chocolate button, a phone"
+result = "Not solved yet. A new pinch for low things, with the fingertips curled, brings both sides to a marker and a table knife level and at the right height, but presses them too softly to lift them. A chopstick, a stick of gum and a chocolate button are lower than this thumb's tip can reach at all. Nothing that passed got worse: 36 of 50."
+outcome = "not solved"
+
+[[work]]
+began = "2026-11-23T22:25+01:00"
+asked = "Yes, go on (with the squeeze: the fingers pulled by their string against the thumb as a post)."
+what = "Thin things lying down: the fingers squeeze, the thumb stands"
+result = "38 of the 50 things pass every try (36). A marker is lifted for the first time and passes all 14 tries; a grape goes from 12 to 14. Both still roll 36 to 40 mm away when the hand lets go. A table knife is lifted and carried in 12 of 14 tries but rolls 11 to 16 degrees about its own length, which the judging counts as slipping. The pinch: fingertips curled and squeezing by their string, the thumb standing still, the hand turned 5 degrees to the thing as when picking up a pen. Nothing that passed got worse."
+outcome = "partly"
+
+[[work]]
+began = "2026-11-24T03:00+01:00"
+asked = "The knife tilting is not okay: we must count on the worst and have margin. For the very small things, find a new way of pinching with the fingertips instead of the insides of the fingers; try until it works. And for a thing you cannot grip at all: lift it a little first, see why it is lost, change that, again."
+what = "The lowest things: a pinch with the fingertips' ends, found by lifting a little and reading each loss"
+result = "Not solved, but it is now known why. A new pinch for the lowest things is built: the fingers straight as a wall, the hand tilted so that the thumb's round end comes down to the table beside theirs, the thumb sweeping the thing along the table to them. In the simulation as it is it lifts nothing: the simulated skin sinks 3 mm before it presses what the hand can feel, and a 7 mm chocolate button disappears into it. With a firmer skin, as an experiment, the button is lifted 4 times of 7. A stick of gum is too low for these round fingertips either way, and for a chopstick no shape was found. A small-lift tryout that says in words what let go of the thing is built and was used for every step. The knife's roll counts, as you said; it is not worked on yet."
+outcome = "not solved"
+
+
+[[work]]
+began = "2026-11-26T10:12+01:00"
+asked = "An idea to write down: the AI sees the camera picture with every thing it can take framed and coloured, and can click a thing to learn about it. And: can I order a finished robot hand from China and build only the arm, or order the whole arm and do only the software?"
+what = "An idea for how the robot sees, and what can be bought ready-made"
+result = "The idea is written down. Both can be ordered. A five-fingered hand costs from about 1,500 dollars (370 g, six motors), most of them 5,000 to 10,000. An arm must carry the hand and a kilogram in it, 2 kg or more: about 5,000 dollars; the cheaper arms carry too little. A bought hand is another hand than the one here, so every way of gripping would be gone through again on its shape. Nothing decided."
+outcome = "answer"
+
+[[work]]
+began = "2026-11-30T19:15+01:00"
+asked = "Why does the tuna can slip in the hand when the fingers go into it? Leave the chocolate button for now (I cannot pick it up with my own fingers either), but keep it. Why does the phone rock and then fall? The macaron is nearly there: I would like to see the film of every try. And for the things we do not know how to grip, show me how they look beside the hand so that I can work out why."
+what = "Seeing every try, and the things with no way beside the hand"
+result = "Both are the simulated skin, which is far too soft. Fingers that look as if they go into a thing are that skin giving 3 mm; it holds nothing. The tuna can sags 3 mm into it as it leaves the table; the phone bounces in it five times a second and slides out of the hand in two seconds. With a firmer skin, tried on the side, both are held still. The macaron, the pasta box and the table knife fail the same way with either skin. Every thing that fails a try now has a film of each of its 14 tries: click a try's mark. The four things with no way of gripping are drawn beside the open hand. The chocolate button is set aside. Nothing in grip changed: 38 of 50."
+outcome = "answer"
+
+[[work]]
+began = "2026-12-01T01:35+01:00"
+asked = "Many of these small things have to be dragged to the edge of the surface and caught from below: a wholly different grip, which also needs a path along the surface that avoids the other things on it. It should be possible, but perhaps not the focus now. The book is the same, not because it is too small but the opposite: it must be taken from below to reach round it at all (I move a book a little so that I can take it along its shortest side). The bread is just too big: strike it, or make it smaller or softer. So a chopstick, a stick of gum and a book get a wholly new grip; make the bread loaf smaller now and practise on it with the other grips."
+what = "A smaller bread loaf; three things wait for a grip from below at the table's edge"
+result = "The bread loaf is now a small one, 220 by 90 by 80 mm and 260 g, and it is taken in all 14 tries: 39 of 50. One rule changed for it: on a high thing with upright sides the fingertips go less far down where the opened hand has no room to go deeper (32 mm down this loaf instead of 48). No other thing's grip changed. It passes with little to spare: the thumb holds it by its top edge; the same loaf at 400 g slides 9 mm in the hand, one 95 mm wide turns 7 to 10 degrees, and with a firmer simulated skin it fails every try. A chopstick, a stick of gum and a book are written down as waiting for a wholly new grip, drawn to the table's edge and taken from below; nothing is built for it."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-01T01:55+01:00"
+asked = "Firmer skin: my own fingertip gives perhaps 2 mm at most; 3 mm feels too much, make it 1 to 2 mm. How can fingers sinking in be a problem at all: it should only hold better, also against turning? Look up how this is usually modelled. What is left that does not work? Can we not go thing by thing until it works: we must get every thing done."
+what = "The skin made firmer, every thing checked again, and what is left"
+result = "The fingertip skin now sinks about 1 mm at the first felt touch and 1.6 to 1.8 mm in a hold (it was 2 to 3.4 and 3 to 4.8). Sinking in does not hold a thing better here: the skin is a spring between rigid shapes, the hold is the press times the friction at any depth; a real fingertip makes a bigger patch and folds round an edge, which the simulation does not do. The usual simple model, a finger that also resists twisting, was in already. With the new skin all 50 were checked: 37, the phone lying flat and the tuna can passing every try for the first time, and the bread loaf, the food box and a dice worse. Those three were then solved: the fingertips go no further down a box's side than the fingertip is long (the middle of the finger had been holding the box by its top corner), and the hand rises as the thumb opens to let go (its end came 7 mm lower and tipped the dice over). 40 of 50. Six are left: macaron, tape roll on its edge, pasta box, table knife, long roll, phone on its edge."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-01T14:15+01:00"
+asked = "Yes, go on (with the macaron and then the other five, one at a time)."
+what = "The six things left, one at a time"
+result = "Two of the six solved: 42 of 50. The macaron and the tape roll on its edge had one cause: the pinch from above opens 54 mm at most, they are 45 wide, and a thing may stand 5 mm off, so the thumb's end came down on the thing itself. The hand now feels that: an end that touches early makes it lift, step a few millimetres aside and come down again. It also sinks as the thumb leans in, so that the fingertips reach the table and a macaron cannot slide in under them. Both pass all 14 tries, the macaron also heavier and narrower; the other 18 things pinched this way still pass. The pasta box is understood but not solved: the thumb presses it with its very end at the far corner and drags it downwards. The table knife, the long roll and the phone on its edge are not begun."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-01T15:23+01:00"
+asked = "Yes, go on (with the pasta box, then the knife, the long roll and the phone on its edge)."
+what = "The four things left, one at a time"
+result = "The pasta box is solved: 43 of 50. Its fingers pressed too lightly to carry it alone (the thumb's side gives way downwards and carries nothing), and the thumb's tip hooked round the box's far corner and nudged it letting go. The fingers are held 1.4 times as hard and the thumb curls less round a box; all eleven things taken from the side pass every try. The table knife is not solved but measured: it is carried flat and wobbles 8 degrees for a third of a second as the table lets go, from the shape of the pinch; a question for the owner whether that counts. The long roll and the phone on its edge are not begun."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-01T21:35+01:00"
+asked = "Make the paper towel roll smaller. The phone on its edge we could do better. The table knife can be taken with the slide-to-the-edge method too, and so can the chocolate button and the grape. So only two more grips to fix, and then we have found the things we can take. The smaller ones go into another category with a totally different grip; the large ones we have shrunk will be held with two hands in the future, a third category we do not think about now. After the paper towel roll and the standing phone we can start the neural network's training."
+what = "Three kinds of thing; a smaller paper towel roll; the phone on its edge"
+result = "The three kinds are written down and the website shows the six things for the other grip apart, not counted. The paper towel roll is 100 mm across (it was 110) and passes all 14 tries: 43 of the 44 things taken with one hand pass every try. The phone on its edge is the one left. It was never reached: the fingers, held too hard at their stop, folded into the thumb in the air. They are now held only as hard as the thumb presses, and the hand sinks as the thumb leans in so that its end comes level to the thing. The phone is now pinched, lifted and carried in every try, but turns 16 to 22 degrees as the table lets go: all four fingers press equally and the outer two push its far end round. Turning the hand cures that for the phone and breaks other long things, so it is not built."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-02T12:53+01:00"
+asked = "Yes, go on (with the phone on its edge)."
+what = "The phone on its edge: held still as the table lets go"
+result = "The phone on its edge passes all 14 tries, and nothing in its grip was changed. It had swung round because the simulation made every joint's end stop a spring: the wall of fingers gave a millimetre a newton and the index fingertip bent 9 degrees backwards, which a built hand's stop would not do. The stops are now firm. Several things hold steadier for it (a can on its side, a phone lying, a bread loaf, a food box, a pasta box, a marker). Four grips had been leaning on the soft stops and were put right: a box from the side is pressed by its fingertips' own string, a grapefruit's fingers go on closing when they lose it, and the pinch from above tells the thing from the table by which side touched and lifts clear before it steps aside. One thing came out worse and is not solved: a toothpaste box, 10 of 14 (seen 5 mm off along its length it hangs from one finger and the thumb and dips); three cures were tried and taken out because each failed elsewhere. Still 43 of the 44."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-02T15:25+01:00"
+asked = "Yes, go on (with the toothpaste box)."
+what = "The toothpaste box: held when it is seen 5 mm off along its length"
+result = "All 44 things taken with one hand pass every try. The toothpaste box slid along the fingers because of how the thumb gives way: its root is a spring, and pressed its point moves along the arc it leans on. With the thumb's face square to a wide thing that arc is 44 degrees off square, so every press dragged the point along the box, and off the table the box slid 5 mm. Against a thing with upright sides the thumb is now swung at least 10 degrees, where its face and its arc are about equally off square. That changes five things (tea light, cork, matchbox, stock cube, toothpaste box); all pass, also the box at 160 g and 100 mm long and a matchbox at 30 g. Six other cures were tried and taken out. All 50 checked: 42 clean, 2 moved on the table. Asked: how the neural network is to begin."
+outcome = "solved"
+
+[[work]]
+began = "2026-12-02T20:36+01:00"
+asked = "Network now (the neural network that copies the grip is to begin straight away, with the grip as it is, not simplified first)."
+what = "The neural network that copies grip: a beginning"
+result = "The network exists and is taught, and it is far from done. It is asked what grip is asked, every hundredth of a second, and answers what the motors should do and where the wrist should be next; it has no plan and no rules. Shown only grip's own tries (545 000 moments of the 44 things) it copies them closely, and put in grip's place it passed 15 of 112 tries: its small mistakes take it to moments it was never shown. After one turn of teaching by doing (the network in charge, grip saying beside it what it would do) it passes 198 of 616 tries, and 6 of the 44 things every try: the big grips first, the pinch from above hardly yet. No training library is installed, so it is written out by hand. Asked: more turns through the night, and a training library."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-02T21:40+01:00"
+asked = "Install PyTorch, an ordinary training library: why build it yourself? More turns tonight. Explain how you trained it and how it did on the things it was trained on and on things it was not; train on all the things and then try things that lie in between. And I want films, and a way to flip between the old grip function and the new one, the network, each with its own status page; later there may be more."
+what = "PyTorch; things in between; a page for each way of gripping; the night's teaching"
+result = "PyTorch is installed in the project's own folder and does the fitting; the hand-written training is gone. The Grip page has a switch between the function and the network, each with its own marks and films. 17 new things that lie between the 44 are there for testing, never trained on. After one turn of teaching the network passes a third of the tries: 204 of 616 on the 44 it was taught (6 things every try), no worse on the two tries of each that were kept out, and 73 of 238 on the 17 in between (1 every try). The function itself passes 14 of those 17 every try and cannot lift two of them. Eight more turns were started for the night at 22:12."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-03T00:03+01:00"
+asked = "How does the network look exactly, and exactly what are its inputs and its outputs?"
+what = "What the network is asked and answers; the night's teaching mended"
+result = "The network is 105 numbers in, three layers of 512, 19 out; \"How grip works\" now lists every one. The night's teaching was found going wrong (a half of the tries after the second turn, then almost none): beside a strayed hand the network was being taught to jump the wrist tens of millimetres in a tick, which the function never does. Stopped, the step bounded to what the function itself does, the spoilt turns set aside, and six turns started again at 00:06, the best of them to be kept."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-03T00:22+01:00"
+asked = "Is not the first thing to train the network until it does exactly as the function on every try? How big must it be, how many layers: we must try. Then a soft cost to train against."
+what = "The network's road: copy exactly first, try sizes, then a soft cost"
+result = "Answered, nothing built: the night's teaching is running. The network does not copy exactly even the tries it is taught (a hundredth of a string's travel, a third of a degree, a tenth of a millimetre a tick), and its size and training length were guesses. Two things can stop it: too small or too little trained, or the function's memory, which the network does not have. To be measured when the night's run is over."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-03T00:33+01:00"
+asked = "Can one begin with few layers and add layers and nodes that at first do nothing, training again each time until it is perfect? Is there a name for it? A lesson in how training works. The thing's measurements should go in; every tick should be trained on."
+what = "A lesson in training; growing the network"
+result = "Answered, nothing built: the night's teaching is running. Growing a network that way exists (Net2Net) and is how the size will be found. The thing's shape and measurements already go in, and every tick is an example."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-03T00:45+01:00"
+asked = "Yes, tonight (grow the network once the teaching has finished)."
+what = "Growing the network: built, to run after the night's teaching"
+result = "The night's teaching ended at 01:18: after two turns the network passes a half of the tries (14 of the 44 things every try, 324 of 616 tries; the 17 in between, never shown, 4 every try and 109 of 238). A third turn made it worse again and was not kept; why is not known. The growing is built and running: eight sizes from two small layers up, each taught until it gets no better. Found on the way: nearly all of what the training counted as the miss was the single answer \"done\". The growing ran 01:20 to 01:56: the network copies a little closer at every size but the curve bends flat long before zero; in the function's place the largest passes 126 of 616 tries, the size it has had 61, and that size taught by doing as well 324. Nearly all of the miss is at the ticks where the function starts a new step, which the network cannot time: size is not what is missing."
+outcome = "partly"
+
+
+[[work]]
+began = "2026-12-03T11:59+01:00"
+asked = "The function should have no memory and no side effects: what is its memory? The yes-or-no counting was wrong and must be looked at. Start the website again and say what you think happened."
+what = "What the function remembers, and what that is worth to the network"
+result = "Nothing is kept inside the function: asked again every one of its 545 000 recorded moments, it gave every recorded answer exactly. But it hands itself a notebook every tick (its plan, its step, its clocks, what its closing has felt), and four of its steps run on a clock. The network was not given the notebook; handing it over takes away two thirds of the strings' miss and nearly all of the miss at the sudden changes. The yes-or-no counting is put right in the ordinary teaching; the network shown has not been taught again."
+outcome = "done"
+
+[[work]]
+began = "2026-12-03T12:11+01:00"
+asked = "Why does the network not put out the notebook too, and we train on that? The function's output is to be exactly the network's output, the memory and the inputs too. This must be fixed."
+what = "The network that is asked and answers the notebook too"
+result = "Built beside the first network. The notebook is one row of 218 numbers; the network is asked it and answers how it changes. Handed the function's own notebook it copies the strings two to three times closer than the first network. Writing its own, in the function's place, it passes none of the 616 tries yet: it takes its shape, goes in, lifts in 78 tries, then loses the thread. Three faults found and put right on the way (a half-made change of step; the moment after a missed change, which the function was asked about 23 451 times; clocks a network cannot count). Next: teach it by doing with the function reading the network's own notebook."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-03T18:23+01:00"
+asked = "Some things are hard for a network: one tick that decides everything is tiny in the training, and coming a tick late is counted as wholly wrong. What are the yes-or-no things? Find what is hard, rewrite it so that it can match; then train it on real cases with a score for every thing it does well."
+what = "The notebook's choices taught so that late still counts"
+result = "The owner was right about the cost. The function decides \"it is held\" when the thumb's press has been right for 30 ticks in a row, and asked a few ticks late it still decides it, nine times in ten; but the network was taught \"how does this entry change\", learnt \"it does not\", and never once said the fingers had met the thing. Taught as choices, with the moments of change shown often: every change on the tick on the tries it was taught, 94 of 100 on tries kept out, \"done\" 170 of 176. But it now makes about 27 changes a try that the function does not, and in the function's place it still passes nothing. The notebook is too much to keep right alone: 60 choices and 150 numbers for 890 ticks."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-03T19:15+01:00"
+asked = "It feels like a quick fix: is there a bigger problem underneath, could it say how many ticks are left? What do you mean by nothing to correct them, and by entries that change together? And a mark on the Grip page for a thing that is lifted and set down roughly in place, though untidily. Why is there not a film of every try?"
+what = "A fourth mark: done, untidily"
+result = "The Grip page has a fourth mark, a violet triangle: every try gets the thing lifted, carried and set down standing within 30 mm of its place, but at least one breaks a rule on the way. Of the network's 44 things 9 are that (6 clean, 8 moved, 21 fail); of its 616 tries 324 pass, 115 more get the job done untidily, 177 do not. Each try's own mark shows it too. The network has one film a thing because fourteen of each would be some 640 films."
+outcome = "done"
+
+
+[[work]]
+began = "2026-12-03T19:43+01:00"
+asked = "A clear picture of the notebook and how many of its values are yes-or-no or words; the function should hand out nothing of that kind, a test can come after. A drawing of exactly how each network is built, value by value, in groups, and of how the function works as a flow. One more mark: it got the thing off the table. The marks from red through orange and yellow to green. And explain plan, clock and path in words I understand."
+what = "A page that shows how each is built, and a fifth mark"
+result = "A new page, How it is built, for the function and for each network: every value that goes in and comes out, sorted and counted by kind, how big each network is, and the function's steps as a flow with what ends each. The function's notebook is 181 entries: 121 ordinary numbers, 5 counts of ticks, and 55 that are not numbers (14 yes-or-no, 4 one of three, 10 words, 27 that only say whether a group of entries is there). The Grip page has a fifth mark, lifted (off the table every try, but one try does not finish), and the marks go red, orange, yellow, yellow-green, green. The network's 44 things: 6 clean, 8 moved, 9 done untidily, 2 lifted, 19 never off the table. Nothing in the grip or the networks was changed."
+outcome = "done"
+
+[[work]]
+began = "2026-12-03T22:50+01:00"
+asked = "Which are the yes-and-no questions, the discrete values in the notebook? Could they be on the page?"
+what = "The notebook's choices listed on the page"
+result = "How it is built now lists, under the drawing, everything in the notebook that is not an ordinary number: 60 entries, each in plain words with the answers it may have. 10 names (the step, the order, which closing, the closing's own stages), 14 yes-or-no (the thumb has reached the thing, the hold has settled), 4 one of two or three, 5 counts of ticks, 27 that only say whether a group of entries is there. Also: the website had stopped and was started again."
+outcome = "done"
+
+[[work]]
+began = "2026-12-03T23:15+01:00"
+asked = "Okay, let's just start the training for the new model."
+what = "The network with the notebook taught by leading the hand itself"
+result = "It taught nothing: eight turns from 23:43 to 05:35, and the network alone was worse after every one. Before the night it got the thing off the table in 76 of 616 tries and passed 2; after a turn at most 12 and 4 (the tries kept out of the teaching: 14 of 88 lifted before, at most 2 after). Why, read from the night's own tries: most of the notebook, 118 of its 144 numbers, is worked out at a few moments and then only carried along. The network changes those a little at every tick and they wander off; the function cannot put them right, because it believes whatever its notebook says; and where it does rewrite a number its answer is to throw the network's away, corrections some thirty times the usual size, which drowned everything else in the training. One thing tried after, with no training: keeping those carried numbers exactly as they were written lets it pass 22 tries instead of 2, none of them among the tries kept out; a patch, not the cure. The networks from before the night are back in place. The 17 things in between were not measured."
+outcome = "not solved"
+
+[[work]]
+began = "2026-12-04T07:57+01:00"
+asked = "Start the web server again so I can look at the reports; read up on what we have done lately so that we can take up the work."
+what = "The website started; where the work stands"
+result = "The website runs again. Told where it stands: all 44 things pass with the function; the first network passes about a half of the tries; the network that writes its own notebook passes next to nothing, and the night of leading made it worse, because most of the notebook is worked out once and only carried, and the network wears it away."
+outcome = "answer"
+
+[[work]]
+began = "2026-12-04T09:12+01:00"
+asked = "Did we train it to copy exactly first, the notebook too, before the scoring? The plan is decided before, is it not? What are the four closings? I do not want to rewrite the function. Could the function be replaced piece by piece by small networks, each first matched exactly to its piece?"
+what = "The notebook, explained again; the road piece by piece"
+result = "Answered. Yes, it was copying both times; the scoring never began, because the copying is not exact yet. The plan is worked out by the function at the first tick and never changes (but for a step aside), yet it sits in the notebook, so the network must carry it; the closings also write their fixed settings into the notebook. So a large part of the notebook is not memory, and handing the plan and the settings in at every tick needs no rewrite. The piece-by-piece road was called a good one."
+outcome = "answer"
+
+[[work]]
+began = "2026-12-04T09:36+01:00"
+asked = "A flow diagram of how the function works: the three orders, the steps, what is decided by events and what is corrected tick by tick, so that we know at what level to begin putting networks in, maybe a state machine with a network for each."
+what = "The function drawn as a machine"
+result = "How it is built now draws the function as a machine, right under the drawing of one tick: the three orders, each a chain of steps (a box: done afresh every tick) joined by arrows (a decision, coloured by what makes it: feel, a clock, an order from outside, the simulation), with the turns a step may take and come back from; and below, the four closings, each with its own steps for closing and for letting go, and how many of the 44 things use it (leaning in 20, the wide grip 13, fingers first 9, the claw 2). What it shows: the three orders differ little; the closing runs through all three (it takes, holds and lets go), and nearly all the feel is in the closings. Nothing in the grip or the networks was changed."
+outcome = "done"
+
+
+[[work]]
+began = "2026-12-04T16:27+01:00"
+asked = "I still do not understand the notebook: a clearer picture of what it holds. Is the outside static? Could one network steer the fingers every tick, given the state but never changing it, with something else deciding the state? The plan has only 44 examples; I want it all to be one AI in the end, and general. Can you not come up with something?"
+what = "What the notebook holds, drawn; a way to put networks in"
+result = "How it is built now shows what the notebook holds, sorted by how each entry changes, read off the 616 recorded tries (sim/notebook.py). Of its 274 numbers (one try holds 116 to 176 of them, by closing), 208 need no memory: 129 are the same in every try (settings), 52 are worked out at the first tick for the thing and never changed (the plan, and the closing's own numbers for the thing), 27 are what it told the hand the tick before. 66 are memory: 31 written when a step begins or something happens (with the words for which order, which step, which stage of the closing), 17 written once when something is felt and then kept, 5 clocks, 13 that add up how far along a small move it is. Proposed: three networks, each first copying its part of the function exactly. One that moves the hand every tick, told the step, the plan, what was found out and its own last answer, and writes nothing; one that decides, every tick, whether the step ends now; one that makes the plan at the first tick. The plan needs no simulation to copy: the function's planning can be asked about ten thousand made-up things in about an hour. Nothing in the grip or the networks was changed."
+outcome = "answer"
+
+[[work]]
+began = "2026-12-05T20:20+01:00"
+asked = "Yes, the mover: a network that moves the hand first, the function still deciding the steps."
+what = "The mover: a network moves the hand, the function decides"
+result = "Built and on the website: the Grip page's switch has a third way, the mover, and How it is built draws it. The function still runs every tick, decides the steps, makes the plan and writes down what it finds; a network is told all that, but not what the function told the hand, and moves the hand. Taught only by watching the function's own tries (40 seconds), it copies about three times closer than the first network. In charge: 462 of 616 tries, 22 of the 44 things every try, the thing off the table in 544 (the first network's best: 324 and 14). The tries kept out of the teaching: 61 of 88. The 17 things in between, never shown: 4 every try, 108 of 238, no better than the first network. Nearly everything from the side works; the small pinch from above (on the way in it falls behind the plan's path and arrives short) and the heavy grip (too few examples) fail. Tried and not kept: without its own last answer, and four ways of made-up moments with the hand shifted off the plan; all worse. Asked: a night of teaching it by doing, the function keeping its own notebook."
+outcome = "partly"
+
+[[work]]
+began = "2026-12-17T18:20+01:00"
+asked = "Try teaching the mover by doing, as a short look of half an hour to an hour; and give the function itself the small errors a network makes and see how it handles them."
+what = "A short look at teaching the mover by doing"
+result = "Practice made the mover much worse: 158 of 220 tries before, 51 after one round, 32 after two; the mover of before is back. The function with its hand put a little wrong passed 120 of 132 tries at 1 mm and 97 at 3 mm, numbers that turned out too dark the same evening (the error jumped every tick). (The clock time is from the files, not from the message.)"
+outcome = "not solved"
+
+[[work]]
+began = "2026-12-17T20:15+01:00"
+asked = "If the function fails when things are 2 mm off, the function must get better: that is goal 1. Add noise, try worse motors and all kinds of trouble, and iterate until it is better."
+what = "The function made to bear a rough world"
+result = "A test that makes the world a little wrong in fourteen ways and all at once (sim/rough.py), and a page for it. Nearly every failure had one cause: the hand worked half a millimetre above the table and took the table for the thing. Four changes to the function. Everything a little wrong at once: 69 of 88 tries before, 82 after; hearing 30 ms late 87 of 88; noisy touch 88 of 88. The exact check is unchanged. Left: small light things pinched between the thumb's tip and one fingertip when the thumb's motors stand a degree or two off. (The clock time is from the files, not from the message.)"
+outcome = "partly"
+

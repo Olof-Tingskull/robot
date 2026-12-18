@@ -1,0 +1,30 @@
+# The simulation's own numbers that are not the old project's any longer. sim/physics/old.py puts them over the old
+# project's config as it is loaded (its files stay as they are).
+#
+# Tags: GUESS = chosen by eye or by the owner's own estimate, not measured; SIM = a choice of the simulation.
+
+[skin]
+# The fingers' soft skin: how far a finger sinks into what it presses. The owner, 2026-12-01, pressing their own
+# fingertip: "it moves perhaps 2 mm at most ... 3 mm feels a bit much ... 1 to 2 mm". Until then (the old project's
+# guess: solref [0.02, 1.0], solimp [0.5, 0.95, 0.004]) a finger stood 2 to 3.4 mm inside a thing when it first felt
+# it (0.3 N) and 3 to 4.8 mm in a hold. With these, measured on twelve things: about 1 mm at the first felt touch,
+# 1.6 to 1.8 mm in a hold, 2.3 at most (a tomato, at 5 N on one fingertip).
+# The engine's spring is not a force for a depth: a light thing sinks deeper than a heavy one under the same press.
+solref = [0.01, 1.0]              # GUESS   the skin's spring: its time constant (s), its damping (1: it does not bounce by itself)
+solimp = [0.5, 0.95, 0.002]       # GUESS   half as stiff at the first touch, fully stiff 2 mm in
+
+[stops]
+# The joints' end stops: how firmly a joint that stands at its stop stays there. The engine makes a stop a spring whose
+# give goes by how light the moving part is, and a fingertip is a few grams: held at its stop by its string's 146 N a
+# finger stood 2.5 degrees past it, and pressed 2 N by a thing the index finger's two outer joints bent 5.7 and 3.3
+# degrees backwards past straight (2026-12-02, the phone on its edge: the wall of fingers gave about a millimetre a
+# newton at the tips, as much as the skin, and the phone swung 20 degrees as the table let go). A built hand's stop
+# is plastic against plastic. With these a joint stands 0.1 degrees past its stop at most under the same press.
+# Two things do it together: a stiffer stop (as stiff as the time step allows), and a little inertia on each joint
+# (what a motor and its string add; the old model has ten times this on the thumb's two root joints and the fingers'
+# spread). Not more: with 0.0001 on every joint the fingers were sluggish (a tenth of a second behind what they were
+# told) and a bread loaf, a food box and a big bottle slipped. And not the stop's spring made near rigid instead:
+# the light fingers then chatter against it under the string's pull, 90 to 93 degrees and back.
+solref = [0.002, 1.0]             # SIM     the stop's spring: its time constant (s; twice the time step, the least there is), its damping
+first_inertia_kg_m2 = 0.00005     # SIM     on each finger's first joint (a whole finger turning there has 0.00004 of its own)
+outer_inertia_kg_m2 = 0.00001     # SIM     on each finger's two outer joints and the thumb's two (a fingertip has under 0.000001)

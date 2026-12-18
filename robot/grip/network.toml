@@ -1,0 +1,51 @@
+# The neural network that is to answer as grip does (robot/grip/network.py; trained by sim/train.py on the examples
+# sim/examples.py records). A beginning, 2026-12-02: the owner, "Network now".
+#
+# Tags: GUESS = chosen by eye, not tried against another value; SIM = a choice of the training or the simulation.
+
+[net]
+hidden = [512, 512, 512]    # GUESS   the layers between what it is asked and what it answers, and how wide each is
+seed = 1                    # SIM     the one source of randomness: where the weights start and the order the examples come in
+weights = "data/grip/network/weights.npz"     # SIM   where the trained weights are kept (data/ is not in version control)
+
+[train]
+python = ".venv/bin/python"  # SIM     this project's own Python with PyTorch in it (the owner's OK, 2026-12-02); the fitting runs there
+epochs = 30                 # GUESS   times through all the examples
+batch = 2048                # GUESS   examples a step
+rate = 0.001                # GUESS   the step's size at the start …
+rate_end = 0.0001           # GUESS   … and at the end (it falls evenly in between, on a cosine)
+held_tries = [5, 12]        # SIM     of a thing's 14 tries, these are kept out of the training and used to measure how well it
+                            #   copies a try it has not seen (one in each place; seen 5 mm higher than it is)
+held_things = []            # SIM     things kept out wholly, to measure a thing it has never seen (names: labels for people; the
+                            #   network itself is never told a name)
+flag_weight = 1.0           # GUESS   how much the yes-or-no answers (done, the hand moves, a string pulls) count beside the rest
+
+[teach]
+# Teaching it the moments it comes to by itself (sim/examples.py --turn N): the network is in charge of each try and
+# grip says beside it what it would do. On this share of the ticks grip's answer is the one carried out.
+grip_share = [0.5, 0.25, 0.1, 0.0]   # GUESS   in the first turn, the second, … (the last one counts for every later turn)
+stop_under = 0.5            # GUESS   a turn that passes fewer than this share of the best turn's tries ends the teaching (sim/teach.py)
+
+[limit]
+# The wrist is never asked to go further in one tick than the function itself ever asks. It bounds what the network
+# says, and what it is taught: beside a network whose hand has strayed, the function's own place for the hand can be
+# far off, and "go there in one tick" is an answer the function never gives. Taught such jumps (the night of
+# 2026-12-02: one answer in a hundred in the first turn, four in five by the fourth), the network learnt to jump, strayed
+# further and was taught bigger jumps: from 320 of 616 tries to 23 in two turns (docs/lessons.md).
+step_mm = 3.0               # SIM     the function's own largest step in all its recorded tries is 2.8 mm (the way in, at its fastest)
+turn_deg = 0.5              # GUESS   the function does not turn the wrist at all in these orders; a strayed hand is turned back this fast
+
+[scale]
+# What the network is asked is brought to about the same size before it goes in: each kind of number divided by this.
+size_mm = 100.0             # GUESS
+weight_g = 500.0            # GUESS
+time_s = 5.0                # GUESS
+near_m = 0.1                # GUESS   how far the thing is from the hand, and the hand from where the thing was first seen
+height_m = 0.2              # GUESS
+behind_m = 0.01             # GUESS   how far the wrist is behind where it was told to be
+touch_N = 3.0               # GUESS   what a pad or a fingertip's end feels
+pull_N = 50.0               # GUESS   a string's pull
+stop_pull_N = 100.0         # GUESS
+# … and what it answers is told in these units
+step_m = 0.001              # GUESS   where the wrist should be next, from where it was last told to be: in millimetres
+turn_rad = 0.01             # GUESS   … and in hundredths of a radian

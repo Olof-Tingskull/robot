@@ -1,0 +1,83 @@
+# How things are sorted (the owner, 2026-11-21). Three basic shapes: cylinder, cuboid, sphere. A thing's proportions
+# and the way it rests on the table are labels on top of that, and then it has a size. A name like "cucumber" is only a
+# label for one thing; the group is what counts. sim/world/groups.py reads this; the website shows every combination,
+# also the ones we have no thing for yet, so that what is not covered can be seen.
+#
+# Tags: GUESS = chosen by eye; the owner decides.
+
+[limits]
+ratio = 2.0             # GUESS   "long": the longest measurement is at least this many times the next one. "flat" or "thin":
+                        #   the smallest is at most the next one divided by this. A thing that is both counts as the
+                        #   stronger of the two; one that is neither is "proportional".
+
+# The size word goes by the middle one of a thing's three measurements: a cylinder's or a ball's width, a fork's width,
+# a carton's width. The upper limit of each word in millimetres (the last has none). The same words for every shape.
+[size]
+by = "the middle one of its three measurements (for a cylinder or a ball: how wide it is)"
+words = [["very small", 20.0], ["small", 40.0], ["medium", 80.0], ["large", 0.0]]     # GUESS
+
+# The shapes and their proportions, in the order the website shows them. `is` is what the proportion means to the code
+# (flat, long or even); `rests` lists the ways it can rest on the table, each with what that means in plain words. A
+# proportion without `rests` rests one way only.
+
+[[shape]]
+name = "Cylinder"
+what = "Round with two flat ends: jars, cans, bottles, handles, long vegetables"
+
+[[shape.form]]
+name = "flat"
+is = "flat"
+means = "at most half as high as it is wide"
+rests = [["standing", "on a flat end"], ["lying", "on its round edge, so it rolls"]]
+
+[[shape.form]]
+name = "long"
+is = "long"
+means = "at least twice as long as it is wide"
+rests = [["standing", "on an end"], ["lying", "on its round side, so it rolls"]]
+
+[[shape.form]]
+name = "proportional"
+is = "even"
+means = "about as high as it is wide"
+rests = [["standing", "on an end"], ["lying", "on its round side, so it rolls"]]
+
+[[shape]]
+name = "Cuboid"
+what = "Six flat sides: boxes, cartons, blocks, a phone"
+
+[[shape.form]]
+name = "thin"
+is = "flat"
+means = "one side at most half of the next"
+rests = [["lying", "flat on the table"], ["standing", "on an edge"]]
+
+[[shape.form]]
+name = "long"
+is = "long"
+means = "one side at least twice the next"
+rests = [["lying", "with its long side along the table"], ["standing", "on its small end"]]
+
+[[shape.form]]
+name = "proportional"
+is = "even"
+means = "no side much longer or shorter than the others"
+
+[[shape]]
+name = "Sphere"
+what = "Round all over, so it can roll any way: fruit and vegetables"
+
+[[shape.form]]
+name = "thin"
+is = "flat"
+means = "flattened: at most half as high as it is wide"
+
+[[shape.form]]
+name = "long"
+is = "long"
+means = "stretched: at least twice as long as it is wide"
+
+[[shape.form]]
+name = "proportional"
+is = "even"
+means = "a ball, or close to one"

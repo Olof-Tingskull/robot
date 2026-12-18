@@ -1,0 +1,74 @@
+# The website (web/server.py) and where it gets what it shows.
+
+[server]
+host = "127.0.0.1"      # this computer
+tailscale = true        # also on this computer's own Tailscale address, so that the owner's phone reaches it (the owner,
+                        # 2026-12-03). Only devices on the owner's Tailscale can; nothing in Tailscale is changed, its
+                        # address is only asked for. false: only this computer
+port = 8780             # http://localhost:8780 (the old kitchen-robot dashboard is 8765, the hand recorder 8770)
+
+# Until the grip work has moved here, its results are brought in from the old grip project (web/import_handsim.py).
+[handsim]
+folder = "/Users/oloftingskull/Eget/hand-sim"
+checks = ["out/try/letgo/all_now2.txt", "out/try/letgo/grapefruit_side.txt"]   # the latest check of each thing's best grip; the best per thing counts
+media = "out/sorter_human_tips_hard"                                           # the films and pictures of those grips
+hand = "the flat-fingered hand with soft fingertips"
+films_from = "2026-11-20, in the morning: before that day's changes to how the hand lets go"
+
+# The rough world (sim/rough.py, sim/rough.toml): each trouble in plain words, in the order shown.
+[[rough]]
+key = "all"
+name = "Everything a little wrong at once"
+what = "The wrist sways up to 2 mm and turns up to 1 degree, every motor stands a little off its place, is a fifth weaker, a third slower and hears 20 ms late, the touch readings are noisy, the thing is a little more slippery and heavier than said."
+[[rough]]
+key = "late"
+name = "The hand hears late"
+what = "What the hand is told arrives 30 ms late."
+[[rough]]
+key = "touch"
+name = "Noisy touch"
+what = "Every touch reading is off by about a fifth of itself and by about 0.05 N, anew each moment."
+[[rough]]
+key = "motors_off"
+name = "Motors a little off their place"
+what = "Each finger motor wanders up to 2 % of its travel from where it is told, the thumb's and the spread's motors up to 2 degrees."
+[[rough]]
+key = "wrist_2mm"
+name = "The wrist sways"
+what = "The wrist is up to 2 mm from where it is told, wandering."
+[[rough]]
+key = "wrist_turn"
+name = "The wrist turns"
+what = "The wrist is turned up to 2 degrees from where it is told, wandering."
+[[rough]]
+key = "motors_fixed"
+name = "A hand put together a little wrong"
+what = "Each motor has its own fixed error: about 2 % of a finger motor's travel, about 2 degrees."
+[[rough]]
+key = "joints"
+name = "Joint angles read a little wrong"
+what = "Every joint angle is read about 1 degree off."
+[[rough]]
+key = "motors_stick"
+name = "Motors that stick"
+what = "A motor does not move for a change smaller than 0.5 % of its travel, or half a degree."
+[[rough]]
+key = "motors_weak"
+name = "Weak motors"
+what = "Every motor has six tenths of its strength."
+[[rough]]
+key = "motors_slow"
+name = "Slow motors"
+what = "The finger motors move at half speed."
+[[rough]]
+key = "seen"
+name = "The thing seen a little wrong"
+what = "Where the thing is seen wanders up to 2 mm, beside the 5 mm of the try itself."
+[[rough]]
+key = "slippery"
+name = "A slippery thing"
+what = "The thing is three quarters as easy to hold as the function is told."
+[[rough]]
+key = "heavier"
+name = "A heavier thing"
+what = "The thing weighs 1.3 times what the function is told."

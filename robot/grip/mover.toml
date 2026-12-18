@@ -1,0 +1,42 @@
+# The mover (robot/grip/mover.py; the owner, 2026-12-04: "Yes, the mover"): a network that moves the hand every tick,
+# told what the function has decided, and writes nothing. Taught by sim/mover.py on the function's own tries.
+#
+# Tags: GUESS = chosen by eye, not tried against another value; SIM = a choice of the training or the simulation.
+
+[net]
+hidden = [512, 512, 512]    # GUESS   the same size as the two networks it is compared with (network.toml, twin.toml)
+seed = 1                    # SIM     the one source of randomness
+folder = "data/grip/network/mover"   # SIM   its tables, weights and what was measured (data/ is not in version control)
+near_mm = 10.0              # GUESS   where the wrist was told to be from the plan's places is told in these units (mover.py `near`)
+wrist_told = false          # SIM     told where the function's plan has the wrist now (its place and its small offset); then the mover answers
+                            #   only how to get there, and the fingers. A trial (2026-12-05) to see whether the fingers are learnt
+last = true                 # SIM     told its own last answer as well (where the wrist and the fingers were told to be is in the senses anyway).
+                            #   Without it (tried 2026-12-05) it lifted 24 of 70 tries, with it 40; but with it, taught only the function's own
+                            #   moments, it learnt to say again what it said last tick: on the way in it fell behind the plan and never caught up
+
+[train]
+epochs = 30                 # GUESS   times through all the examples
+batch = 2048                # GUESS   examples a step
+rate = 0.001                # GUESS   the step's size at the start …
+rate_end = 0.00003          # GUESS   … and at the end (it falls on a cosine)
+
+[shift]                     # moments the function never had, made from its own: the hand a few millimetres off its plan (sim/mover.py `shifted`).
+                            # The function steers by its own plan, not by where the hand is, so its answer is the same place to go;
+                            # the mover is taught the step from where the hand is towards it, no longer than the wrist may go in a tick
+copies = 0                  # GUESS   a shifted copy of every tick taught (1), or none (0)
+small_mm = 1.0              # GUESS   half of them shifted by about this much each way …
+large_mm = 5.0              # GUESS   … the other half by up to this much (in any direction, evenly). 2 and 30 were tried first (2026-12-05): the ordinary moments were then copied far less finely
+seed = 2                    # SIM
+
+[practice]                  # teaching by doing (sim/practice.py; the owner, 2026-12-17: "the one creating the situations is the network",
+                            # the function beside it saying what it would have done there). A short look first, not a night
+tries = [0, 3, 5, 9, 12]    # SIM     of a thing's 14 tries, the ones led in a short look: three taught and the two kept out (network.toml held_tries)
+turns = 2                   # SIM     times the mover leads, is taught what the function said beside it, and leads again
+
+[shake]                     # the function itself with a hand that is a little off, as a network's would be (the owner, 2026-12-17:
+                            # "off by a millimeter and stuff like that ... give it to the function and see how it handles it")
+tries = [0, 5, 12]          # SIM     the tries shaken
+wrist_mm = [1.0, 3.0]       # GUESS   the wrist is put up to this far from where the function asks, one pass each: an error that wanders …
+strings = 0.02              # GUESS   … and each finger motor up to this share of its travel off (the mover's worst miss in a hundred is about this)
+keep = 0.98                 # GUESS   how much of the error is carried from one tick to the next (it wanders slowly, as a network's does)
+seed = 3                    # SIM

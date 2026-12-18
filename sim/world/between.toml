@@ -1,0 +1,138 @@
+# Things that lie between the designed ones (sim/world/things.toml), for trying a way of gripping on things it was
+# never made for or shown (the owner, 2026-12-02: "träna på alla de här objekten ... sen får du prova objekt som ligger
+# någonstans där emellan. Det är ju det som är tanken."). Each stands between two things of the set in its
+# measurements and its weight, and is of the same kind as they are. The network is never trained on any of them
+# (sim/examples.py records the designed set only); the grip function was not tuned on them either.
+#
+# The same form as things.toml, with its defaults. A name is a label for people. Every number GUESS.
+
+# ---- cylinders, standing, taken from the side ----
+[[thing]]
+name = "jam jar"                # between the salt shaker and the can
+shape = "cylinder"
+size_mm = [52, 100]
+rests = "standing"
+weight_g = 220
+from = "side"
+
+[[thing]]
+name = "tall can"               # between the can and the big bottle
+shape = "cylinder"
+size_mm = [78, 170]
+rests = "standing"
+weight_g = 600
+from = "side"
+
+# ---- cylinders, standing, taken from above ----
+[[thing]]
+name = "bottle cap"             # between the thimble and the cork
+shape = "cylinder"
+size_mm = [20, 30]
+rests = "standing"
+weight_g = 5
+from = "above"
+
+[[thing]]
+name = "small lid"              # between the tea light and the jar lid
+shape = "cylinder"
+size_mm = [54, 14]
+rests = "standing"
+weight_g = 18
+from = "above"
+
+# ---- cylinders, lying ----
+[[thing]]
+name = "candle"                 # between the marker and the carrot
+shape = "cylinder"
+size_mm = [21, 150]
+rests = "lying"
+weight_g = 45
+from = "above"
+
+[[thing]]
+name = "courgette"              # between the carrot and the cucumber
+shape = "cylinder"
+size_mm = [36, 195]
+rests = "lying"
+weight_g = 190
+from = "above"
+
+# ---- cuboids, taken from above ----
+[[thing]]
+name = "sugar cube"             # between the dice and the stock cube
+shape = "cuboid"
+size_mm = [26, 22, 20]
+weight_g = 10
+from = "above"
+
+[[thing]]
+name = "eraser"                 # between the matchbox and the stock cube
+shape = "cuboid"
+size_mm = [46, 33, 20]
+weight_g = 16
+from = "above"
+
+[[thing]]
+name = "cracker box"            # between the toothpaste box and the butter
+shape = "cuboid"
+size_mm = [140, 50, 38]
+weight_g = 170
+from = "above"
+
+[[thing]]
+name = "cheese block"           # between the butter and the food box
+shape = "cuboid"
+size_mm = [125, 78, 52]
+weight_g = 250
+from = "above"
+
+# ---- cuboids, standing, taken from the side ----
+[[thing]]
+name = "juice box"              # between the spice tin and the tea box
+shape = "cuboid"
+size_mm = [50, 50, 105]
+weight_g = 90
+from = "side"
+
+[[thing]]
+name = "small carton"           # between the tea box and the milk carton
+shape = "cuboid"
+size_mm = [70, 70, 160]
+weight_g = 580
+from = "side"
+
+# ---- round things ----
+[[thing]]
+name = "plum"                   # between the cherry tomato and the egg
+shape = "sphere"
+size_mm = [44, 37, 37]
+weight_g = 35
+from = "above"
+
+[[thing]]
+name = "kiwi"                   # between the egg and the tomato
+shape = "sphere"
+size_mm = [65, 58, 58]
+weight_g = 120
+from = "above"
+
+[[thing]]
+name = "biscuit"                # between the macaron and the bun
+shape = "sphere"
+size_mm = [72, 72, 32]
+weight_g = 40
+from = "above"
+
+[[thing]]
+name = "plantain"               # between the banana and the sweet potato
+shape = "sphere"
+size_mm = [170, 48, 48]
+weight_g = 210
+from = "above"
+
+[[thing]]
+name = "orange"                 # between the tomato and the grapefruit
+shape = "sphere"
+size_mm = [84, 84, 84]
+weight_g = 270
+from = "side"

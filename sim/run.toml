@@ -1,0 +1,50 @@
+# One run of a thing (sim/run.py) and the check of every thing (sim/check.py). Tags: OLD = as the old grip project had
+# it, SIM = a setting of the simulation or the check, GUESS = chosen by eye.
+
+[run]
+settle_s = 0.3                  # SIM     the thing rests on the table this long before anything moves
+lift_m = 0.10                   # OLD     the outside lifts the held thing this high …
+lift_s = 0.8                    # OLD
+carry_s = 1.4                   # OLD     … carries it to its place in this long (a turn about the vertical with it) …
+lower_s = 0.8                   # OLD     … and lowers it to just above the table
+place_by_sight_max_m = 0.03     # OLD     lowering, the thing is brought over its place by where it is seen in the hand: at most this far
+end_s = 0.5                     # SIM     the thing left alone this long before it is measured
+take_slack_s = 1.0              # SIM     an order that has not said "done" this long after it could have is cut off
+put_down_slack_s = 1.0          # SIM
+
+[lift]
+# A little lift only (sim/lift.py; the owner, 2026-11-24: "börja med att försöka få upp den lite"): for a thing with
+# no way of gripping yet. Taken, raised this far, held still, and read: how high it came and what let go of it.
+up_m = 0.02                     # GUESS   raised this far …
+up_s = 0.4                      # GUESS   … in this long (no gentler than the real lift: 10 cm in 0.8 s) …
+wait_s = 0.5                    # GUESS   … and held still this long
+
+[beside]
+# A thing with no way of gripping, drawn beside the hand (sim/beside.py; the owner, 2026-11-30). The nearest thing the
+# hand has a way for is looked for one measurement at a time: each measurement times one of `smaller`, the smallest
+# one times one of `bigger`, the least change first.
+smaller = [0.9, 0.8, 0.7, 0.6, 0.5, 0.4]    # GUESS
+bigger = [1.5, 2.0, 2.5, 3.0, 4.0]          # GUESS
+air_m = 0.30                    # SIM     the fingers open into their shape this far above the thing, where nothing is touched …
+open_s = 1.0                    # SIM     … for this long
+clear_m = 0.001                 # SIM     the hand is drawn at least this clear of the thing and the table …
+raise_m = 0.002                 # SIM     … raised in steps of this until it is
+
+[places]
+# Where the thing should be put: the same spot, and another one away and turned (x, y in metres, a turn in degrees).
+same = [0.0, 0.0, 0.0]          # OLD
+moved = [0.12, 0.08, 30.0]      # OLD
+
+[seen]
+# The thing is seen this far from where it is (m: x, y, z), one run each, so that a grip that only works exactly placed
+# shows it. A real hand never comes in exactly right.
+off_m = [[0.0, 0.0, 0.0], [0.005, 0.0, 0.0], [-0.005, 0.0, 0.0], [0.0, 0.005, 0.0], [0.0, -0.005, 0.0], [0.0, 0.0, 0.005], [0.0, 0.0, -0.005]]   # OLD
+
+[check]
+workers = 6                     # SIM     processes (the owner's computer runs hot: at most 6 of 10 cores)
+
+[film]
+fps = 30                        # SIM
+size = [640, 480]               # SIM
+light_max = 0.95                # GUESS   a still from sim/look.py: the lamps are dimmed until a level surface sends back at most this much
+                                #   of full white (looking straight down it was 1.6: everything white). The films are as they were
